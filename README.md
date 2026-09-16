@@ -10,6 +10,11 @@ This repository also contains:
 
 - **`platform/`** — the interactive Tazkia Intelligence Platform (Next.js),
   the public pre-sales tool suite. See `platform/README.md`.
+- **`hq/`** — **Salesforce Intelligence HQ**, a personal Salesforce learning,
+  certification and consulting intelligence platform (Next.js). Phase 1 is
+  **Certification HQ** for the Agentforce Service Consultant credential:
+  adaptive study plan, original scenario practice, mock exams, flashcards,
+  weak areas and readiness tracking. See `hq/README.md`.
 - **`taip/`** — the **Tazkia Account Intelligence Platform (TAIP)**, an
   internal Next.js application for identifying and researching Salesforce &
   Agentforce opportunities across the GCC: evidence-based Salesforce

@@ -1,0 +1,38 @@
+name: HQ CI
+
+# Typecheck, lint, test and build Salesforce Intelligence HQ.
+# Runs on any change under hq/ — no secrets required (local mode).
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "hq/**"
+      - ".github/workflows/hq-ci.yml"
+  pull_request:
+    paths:
+      - "hq/**"
+      - ".github/workflows/hq-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hq
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: hq/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"

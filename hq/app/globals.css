@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Design tokens — Salesforce Intelligence HQ
+   Neutral canvas, near-white surfaces, charcoal type, restrained indigo accent.
+   All values are HSL channels so Tailwind can apply opacity modifiers.
+--------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --background: 220 20% 97.5%;
+    --foreground: 224 18% 13%;
+    --surface: 0 0% 100%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 18% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 18% 13%;
+
+    --muted: 220 16% 94%;
+    --muted-foreground: 222 10% 44%;
+    --accent: 222 24% 95%;
+    --accent-foreground: 224 18% 13%;
+
+    --primary: 232 62% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 232 70% 95%;
+    --secondary: 222 20% 92%;
+    --secondary-foreground: 224 18% 18%;
+
+    --success: 158 64% 32%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 152 58% 93%;
+    --warning: 34 90% 40%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 40 92% 93%;
+    --danger: 356 68% 46%;
+    --danger-foreground: 0 0% 100%;
+    --danger-soft: 356 80% 95%;
+    --info: 204 78% 42%;
+    --info-foreground: 0 0% 100%;
+    --info-soft: 204 80% 94%;
+
+    --border: 220 14% 89%;
+    --border-strong: 220 12% 80%;
+    --input: 220 14% 86%;
+    --ring: 232 62% 52%;
+
+    --sidebar: 224 22% 10%;
+    --sidebar-foreground: 220 20% 92%;
+    --sidebar-muted: 220 10% 60%;
+    --sidebar-border: 224 16% 18%;
+    --sidebar-active: 224 20% 16%;
+
+    /* Chart series — CVD-validated, distinct in lightness as well as hue. */
+    --series-1: 232 62% 52%;
+    --series-2: 172 58% 36%;
+    --series-3: 28 86% 52%;
+    --series-4: 292 46% 52%;
+    --series-5: 200 80% 42%;
+    --series-6: 48 90% 44%;
+
+    --radius: 0.625rem;
+    --shadow-card: 0 1px 2px 0 hsl(224 20% 10% / 0.04), 0 1px 3px 0 hsl(224 20% 10% / 0.03);
+    --shadow-raised: 0 4px 12px -2px hsl(224 20% 10% / 0.08), 0 2px 4px -1px hsl(224 20% 10% / 0.04);
+    --shadow-overlay: 0 24px 48px -12px hsl(224 30% 10% / 0.25);
+  }
+
+  .dark {
+    --background: 224 20% 8%;
+    --foreground: 220 20% 92%;
+    --surface: 224 18% 11%;
+    --card: 224 18% 11%;
+    --card-foreground: 220 20% 92%;
+    --popover: 224 18% 11%;
+    --popover-foreground: 220 20% 92%;
+    --muted: 224 14% 16%;
+    --muted-foreground: 220 10% 62%;
+    --accent: 224 14% 16%;
+    --accent-foreground: 220 20% 92%;
+    --primary: 232 80% 68%;
+    --primary-foreground: 224 20% 8%;
+    --primary-soft: 232 40% 18%;
+    --secondary: 224 14% 18%;
+    --secondary-foreground: 220 20% 92%;
+    --success: 158 60% 48%;
+    --success-soft: 158 40% 14%;
+    --warning: 38 90% 58%;
+    --warning-soft: 38 40% 14%;
+    --danger: 356 80% 64%;
+    --danger-soft: 356 40% 14%;
+    --info: 204 80% 60%;
+    --info-soft: 204 40% 14%;
+    --border: 224 12% 18%;
+    --border-strong: 224 12% 26%;
+    --input: 224 12% 22%;
+    --ring: 232 80% 68%;
+    --sidebar: 224 22% 6%;
+    --sidebar-border: 224 16% 14%;
+    --sidebar-active: 224 20% 14%;
+    --shadow-card: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-raised: 0 4px 12px -2px hsl(0 0% 0% / 0.4);
+    --shadow-overlay: 0 24px 48px -12px hsl(0 0% 0% / 0.6);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .hq-page {
+    @apply mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8;
+  }
+  .hq-eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+  }
+  .hq-h1 {
+    @apply text-2xl font-semibold tracking-tight text-foreground sm:text-3xl;
+  }
+  .hq-h2 {
+    @apply text-lg font-semibold tracking-tight text-foreground;
+  }
+  .hq-h3 {
+    @apply text-sm font-semibold text-foreground;
+  }
+  .hq-numeral {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .hq-kbd {
+    @apply inline-flex h-5 items-center rounded border border-border bg-muted px-1.5 font-mono text-2xs text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-strong));
+    border-radius: 999px;
+  }
+  @media print {
+    .print-hidden {
+      display: none !important;
+    }
+  }
+}
