@@ -14,6 +14,8 @@ npm run dev          # http://localhost:3200
 
 Progress is stored in `hq/.data/hq-local.json`. Content (blueprint, questions, flashcards, resources) ships in `data/seed`.
 
+**GitHub Codespaces:** choose the "HQ" dev container when creating the codespace (`.devcontainer/hq`), then `cd hq && npm run dev` and open the forwarded port 3200. For the most reliable experience in a codespace use `npm run preview` (production build + server); Next.js dev mode can occasionally report a stale server action after a recompile, which a page reload clears.
+
 ### Optional services (`.env.local`, see `.env.example`)
 
 | Variable | Enables |

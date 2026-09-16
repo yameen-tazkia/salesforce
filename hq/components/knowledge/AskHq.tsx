@@ -27,7 +27,9 @@ export function AskHq({ configured, certificationSlug }: { configured: boolean; 
   const [error, setError] = React.useState<string | null>(null);
   const endRef = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), [messages]);
+  React.useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   async function send(text: string) {
     const question = text.trim();

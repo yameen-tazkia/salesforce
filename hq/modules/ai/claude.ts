@@ -1,5 +1,5 @@
 import "server-only";
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
 import { AIProviderNotConfiguredError, type AICompletionRequest, type AICompletionResult, type AIProvider } from "./provider";
 
 export const DEFAULT_CLAUDE_MODEL = "claude-opus-5";
@@ -18,14 +18,18 @@ export class ClaudeProvider implements AIProvider {
     return Boolean(process.env.ANTHROPIC_API_KEY);
   }
 
-  private getClient(): Anthropic {
+  /** The SDK is imported lazily so pages that only check configuration never load it. */
+  private async getClient(): Promise<Anthropic> {
     if (!this.isConfigured()) throw new AIProviderNotConfiguredError("Claude");
-    if (!this.client) this.client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    if (!this.client) {
+      const { default: AnthropicClient } = await import("@anthropic-ai/sdk");
+      this.client = new AnthropicClient({ apiKey: process.env.ANTHROPIC_API_KEY });
+    }
     return this.client;
   }
 
   async complete(req: AICompletionRequest): Promise<AICompletionResult> {
-    const client = this.getClient();
+    const client = await this.getClient();
     const response = await client.messages.create({
       model: this.model,
       max_tokens: req.maxTokens ?? 4096,
