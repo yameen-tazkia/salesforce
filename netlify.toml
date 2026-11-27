@@ -1,0 +1,11 @@
+# Netlify configuration for the Tazkia Intelligence marketing site.
+#
+# The marketing site is the static HTML/CSS/JS at the repository root.
+# The platform/ app (deployed to GitHub Pages) and the taip/ app
+# (deployed to Render) live in the same repo but are deployed elsewhere,
+# so the build below copies only the marketing files into _site/ and
+# publishes that. No framework or build tooling is involved.
+
+[build]
+  command = "rm -rf _site && mkdir _site && cp index.html about.html services.html contact.html favicon.ico _site/ && cp -r assets _site/"
+  publish = "_site"
