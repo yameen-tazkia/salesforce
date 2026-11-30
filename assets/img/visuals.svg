@@ -170,7 +170,7 @@
   </g>
   <circle cx="452" cy="160" r="6" style="fill:var(--v-gold)"/>
   <g style="color:var(--v-line)" fill="none" stroke="currentColor"><path d="M24 284h428" stroke-dasharray="2 6"/></g>
-  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2"><text x="24" y="300">ACROSS SALES · SERVICE · DATA 360</text></g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2"><text x="24" y="300">ACROSS EVERY CLOUD · DATA 360</text></g>
 </symbol>
 
 <!-- 07 · Slack and workflow intelligence: an approval surfaced in the flow of work -->

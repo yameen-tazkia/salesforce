@@ -34,6 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&amp;text=TAZKIANELGC&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="preload" href="assets/img/visuals.svg" as="image" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png" />
@@ -55,7 +56,6 @@
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="experience.html">Experience</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -75,8 +75,7 @@
       <a href="index.html" style="--i:0" aria-current="page"><span>01</span>Home</a>
       <a href="about.html" style="--i:1"><span>02</span>About</a>
       <a href="services.html" style="--i:2"><span>03</span>Services</a>
-      <a href="experience.html" style="--i:3"><span>04</span>Experience</a>
-      <a href="contact.html" style="--i:4"><span>05</span>Contact</a>
+      <a href="contact.html" style="--i:3"><span>04</span>Contact</a>
     </nav>
     <div class="nav__overlay-foot">
       <p>Start a conversation: <a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a></p>
@@ -87,22 +86,7 @@
     <!-- Opening -->
     <section class="hero ground-night" aria-labelledby="hero-title">
       <div class="hero__field" aria-hidden="true">
-        <span class="field-line" style="--i:0;--a:-21deg;--y:-154px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:1;--a:-18deg;--y:-132px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:2;--a:-15deg;--y:-110px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:3;--a:-12deg;--y:-88px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:4;--a:-9deg;--y:-66px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:5;--a:-6deg;--y:-44px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:6;--a:-3deg;--y:-22px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:7;--a:0deg;--y:0px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:8;--a:3deg;--y:22px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:9;--a:6deg;--y:44px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:10;--a:9deg;--y:66px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:11;--a:12deg;--y:88px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:12;--a:15deg;--y:110px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:13;--a:18deg;--y:132px"><span class="field-line__runner"></span></span>
-        <span class="field-line" style="--i:14;--a:21deg;--y:154px"><span class="field-line__runner"></span></span>
-        <span class="field-node"></span>
+        <canvas class="hero__canvas"></canvas>
       </div>
       <div class="wrap hero__inner">
         <p class="eyebrow" data-hero-rise style="--d:0s">Salesforce · Agentforce · Responsible AI</p>
@@ -110,7 +94,7 @@
         <div class="hero__body">
           <p class="lead" data-hero-rise style="--d:.5s">We help organisations across the Gulf define their AI vision, establish trusted foundations and unlock the potential of Salesforce and Agentforce.</p>
           <div class="actions" data-hero-rise style="--d:.62s">
-            <a class="btn" href="contact.html"><span class="btn__dot" aria-hidden="true"></span>Let's Talk <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn" href="contact.html" data-magnetic><span class="btn__dot" aria-hidden="true"></span>Let's Talk <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="link" href="services.html">Explore our services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
@@ -154,7 +138,7 @@
           </article>
           <article class="pr-card pr-card--outline" style="--i:3">
             <div class="viz viz--paper"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-service"/></svg></div>
-            <div class="pr-card__body"><span class="num">04</span><h3>Trusted Agentforce delivery</h3><p>Agents designed with your teams, integrated into Sales and Service, and measured once they are live.</p></div>
+            <div class="pr-card__body"><span class="num">04</span><h3>Trusted Agentforce delivery</h3><p>Agents designed with your teams, connected across your Salesforce clouds and measured once they are live.</p></div>
             <div class="pr-card__foot"><span class="pr-card__dot" aria-hidden="true"></span></div>
           </article>
         </div>
@@ -248,13 +232,13 @@
             <p class="eyebrow">Connected by design</p>
             <h2 class="h2 title-two-tone" id="platform-title">People, data and workflows, <span class="quiet">working as one platform.</span></h2>
           </div>
-          <p class="muted">Agentforce is only as useful as the context it can draw on. We design Sales Cloud, Service Cloud and Data 360 to work together, so agents act on the complete picture and hand over to people at the right moment.</p>
+          <p class="muted">Agentforce is only as useful as the context it can draw on. Our cross-cloud expertise connects the Salesforce clouds you use through Data 360, so agents act on the complete picture and hand over to people at the right moment.</p>
         </div>
         <div class="lanes">
           <ul class="lanes__rows">
-            <li class="lane"><p class="lane__name">Service Cloud<small>Customer conversations, cases and knowledge</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:3.6s"></span></div></li>
-            <li class="lane"><p class="lane__name">Sales Cloud<small>Leads, opportunities and relationships</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:4.4s;--delay:.6s"></span></div></li>
-            <li class="lane"><p class="lane__name">Data 360<small>One trusted, unified view of every customer</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:5.2s;--delay:1.2s"></span></div></li>
+            <li class="lane"><p class="lane__name">Customer engagement<small>Sales, Service and Experience Cloud</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:3.6s"></span></div></li>
+            <li class="lane"><p class="lane__name">Commerce and marketing<small>Commerce Cloud and Marketing Cloud</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:4.4s;--delay:.6s"></span></div></li>
+            <li class="lane"><p class="lane__name">Data 360<small>One trusted, unified view across every cloud</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:5.2s;--delay:1.2s"></span></div></li>
           </ul>
           <div class="lanes__hub">
             <span class="num">Where it comes together</span>
@@ -263,10 +247,9 @@
           </div>
         </div>
         <div class="lanes__note">
-          <div data-reveal style="--i:0"><strong>Slack</strong><p>Agents, approvals and insights in the flow of work.</p></div>
-          <div data-reveal style="--i:1"><strong>Experience Cloud</strong><p>Self-service portals for customers and partners.</p></div>
-          <div data-reveal style="--i:2"><strong>Marketing Cloud</strong><p>Personalised journeys informed by unified data.</p></div>
-          <div data-reveal style="--i:3"><strong>Health Cloud</strong><p>Patient and member experiences in regulated settings.</p></div>
+          <div data-reveal style="--i:0"><strong>Cross-cloud by design</strong><p>One architecture, so agents work across clouds rather than one at a time.</p></div>
+          <div data-reveal style="--i:1"><strong>Slack</strong><p>Agents, approvals and insights in the flow of work.</p></div>
+          <div data-reveal style="--i:2"><strong>Health Cloud</strong><p>Patient and member experiences in regulated settings.</p></div>
         </div>
         <p style="margin-top:40px"><a class="link" href="services.html#ecosystem">How the platform fits together <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
@@ -316,7 +299,7 @@
               <div class="mt-text">
                 <span class="mt-num">04</span>
                 <h3>Design and deliver</h3>
-                <p>Design agents with the people who will work alongside them, then implement them across Sales, Service and Slack.</p>
+                <p>Design agents with the people who will work alongside them, then implement them across the Salesforce clouds and channels you rely on.</p>
               </div>
             </li>
             <li class="mt-step">
@@ -345,8 +328,8 @@
         <ul class="why">
           <li data-reveal>
             <span class="num">01</span>
-            <h3>Salesforce and Agentforce expertise</h3>
-            <p>Hands-on experience across Sales Cloud, Service Cloud, Data 360 and Agentforce, from architecture through to adoption.</p>
+            <h3>Cross-cloud Salesforce and Agentforce expertise</h3>
+            <p>Hands-on experience across Sales, Service, Commerce, Marketing and Experience Cloud, Data 360 and Agentforce, from architecture through to adoption.</p>
             <span class="why__line" aria-hidden="true"></span>
           </li>
           <li data-reveal>
@@ -400,7 +383,7 @@
             <div class="stat"><span class="stat__value"><span data-count="150">150</span><span class="unit">+</span></span><span class="stat__label">Knowledge articles grounding answers</span></div>
           </div>
           <p class="note">Practitioner experience from members of our team. The client is not named and the work is not presented as a Tazkia Intelligence client engagement.</p>
-          <p style="margin-top:28px"><a class="link" href="experience.html">Explore the full experience <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          <p style="margin-top:28px"><a class="link" href="contact.html">Discuss a similar programme <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
       </div>
     </section>
@@ -420,14 +403,14 @@
             <blockquote>
               <p>Agentforce and AI agents are a turning point for our Customer Success team. <span class="quiet">By taking on the repetitive workload, they free our people to focus on the complex, high-value cases that genuinely move the needle for our customers, and that is exactly the kind of productivity and outcome shift we have been working towards.</span></p>
             </blockquote>
-            <figcaption><span class="quote__badge" aria-hidden="true">R</span><span><strong>Ria</strong><span>VP of Customer Success</span></span></figcaption>
+            <figcaption><span class="quote__badge" aria-hidden="true">A</span><span><strong>Alice</strong><span>VP of Customer Success</span></span></figcaption>
           </figure>
           <figure class="quote quote--side" data-brake style="--i:1">
             <svg class="quote__mark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M6 30V20c0-7 4-12 11-14l1 3c-4 2-6 5-6 9h5v12H6zm17 0V20c0-7 4-12 11-14l1 3c-4 2-6 5-6 9h5v12H23z"/></svg>
             <blockquote>
               <p>A thoughtful, senior team that understood both the marketing reality and the Salesforce platform. Their work on conversational AI and adoption gave us confidence that intelligent agents would augment, not replace, what our people do best.</p>
             </blockquote>
-            <figcaption><span class="quote__badge" aria-hidden="true">J</span><span><strong>Julia</strong><span>Chief Marketing Officer</span></span></figcaption>
+            <figcaption><span class="quote__badge" aria-hidden="true">E</span><span><strong>Emma</strong><span>Chief Marketing Officer</span></span></figcaption>
           </figure>
         </div>
       </div>
@@ -468,7 +451,7 @@
     <div class="wrap">
       <div class="footer__grid">
         <div class="footer__brand">
-          <picture><source srcset="assets/img/brand/logo-stacked.webp" type="image/webp" /><img src="assets/img/brand/logo-stacked.png" alt="Tazkia Intelligence" width="220" height="116" loading="lazy" /></picture>
+          <picture><source srcset="assets/img/brand/brain-mark.webp" type="image/webp" /><img src="assets/img/brand/brain-mark.png" alt="Tazkia Intelligence" width="88" height="78" loading="lazy" /></picture>
           <p>A Salesforce and AI consultancy helping organisations across the Gulf become agentic AI enterprises.</p>
         </div>
         <div>
@@ -477,7 +460,6 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="experience.html">Experience</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -501,7 +483,7 @@
           </ul>
         </div>
       </div>
-      <p class="footer__word" aria-hidden="true">Tazkia <span>Intelligence</span></p>
+      <p class="wordmark footer__wordmark" aria-hidden="true"><span class="wordmark__a">TAZKI</span><span class="wordmark__gold">A</span><span class="wordmark__b"><span class="wordmark__gold">I</span>NTELLIGENCE</span></p>
       <div class="footer__legal">
         <p>&copy; <span id="year">2026</span> Tazkia Intelligence. All rights reserved.</p>
         <p>Salesforce, Agentforce, Slack and related marks are trademarks of Salesforce, Inc.</p>

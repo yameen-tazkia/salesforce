@@ -53,6 +53,141 @@
     window.addEventListener('resize', function () { if (!overlay.hidden && window.innerWidth > 960) setOpen(false, false); });
   }
 
+
+  /* ---------- Hero: a field of lines that converges on the visitor's cursor ----------
+     Origins sit along the left edge; every line aims at one focal point. The point eases
+     toward the pointer (or drifts slowly when idle), lines near the pointer brighten, data
+     runners travel along them, and scrolling refines the fan into ordered parallel lines. */
+  var hero = document.querySelector('.hero');
+  var canvas = hero && hero.querySelector('.hero__canvas');
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, dpr = 1, N = 24, origins = [], runners = [];
+    var focal = { x: 0, y: 0 }, target = { x: 0, y: 0 }, pointer = { x: -9999, y: -9999, at: 0 };
+    var running = false, visible = true, start = performance.now(), lastT = start;
+    var COLORS = ['46,161,255', '46,161,255', '24,224,200'];
+    var home = function () { return W < 860 ? { x: W * 0.82, y: Math.min(H * 0.17, 190) } : { x: W * 0.8, y: H * 0.45 }; };
+    var resize = function () {
+      var r = hero.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      origins = [];
+      for (var i = 0; i < N; i++) origins.push({ x: -W * 0.04, y: H * (0.04 + 0.92 * i / (N - 1)) });
+      var h = home();
+      if (!pointer.at) { focal.x = target.x = h.x; focal.y = target.y = h.y; }
+      if (!motionOK) draw(0, 0);
+    };
+    var spawn = function (r) {
+      r.line = Math.floor(Math.random() * N); r.t = -Math.random() * 0.6;
+      r.speed = 0.00018 + Math.random() * 0.00022; r.gold = Math.random() < 0.45;
+      return r;
+    };
+    for (var k = 0; k < 10; k++) runners.push(spawn({}));
+    var segDist = function (px, py, ax, ay, bx, by) {
+      var dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0;
+      t = Math.max(0, Math.min(1, t));
+      var cx = ax + t * dx - px, cy = ay + t * dy - py;
+      return Math.sqrt(cx * cx + cy * cy);
+    };
+    var draw = function (now, dt) {
+      var rect = hero.getBoundingClientRect();
+      var refine = motionOK ? Math.max(0, Math.min(1, -rect.top / (H * 0.85))) : 0;
+      ctx.clearRect(0, 0, W, H);
+      var active = now - pointer.at < 2600;
+      for (var i = 0; i < N; i++) {
+        var o = origins[i];
+        var ex = focal.x + (W * 1.04 - focal.x) * refine, ey = focal.y + (o.y - focal.y) * refine;
+        var near = active ? Math.max(0, 1 - segDist(pointer.x, pointer.y, o.x, o.y, ex, ey) / 90) : 0;
+        var col = near > 0.25 ? '230,200,122' : COLORS[i % 3];
+        var a = (0.34 + 0.5 * near) * (1 - 0.55 * refine);
+        var g = ctx.createLinearGradient(o.x, o.y, ex, ey);
+        g.addColorStop(0, 'rgba(' + col + ',0)');
+        g.addColorStop(0.55, 'rgba(' + col + ',' + (a * 0.55).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(231,236,255,' + (a * 1.2).toFixed(3) + ')');
+        ctx.strokeStyle = g; ctx.lineWidth = 1 + near * 0.8;
+        ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(ex, ey); ctx.stroke();
+        o.ex = ex; o.ey = ey;
+      }
+      if (motionOK) {
+        runners.forEach(function (r) {
+          r.t += r.speed * dt;
+          if (r.t > 1) spawn(r);
+          if (r.t <= 0) return;
+          var o = origins[r.line], t1 = r.t, t0 = Math.max(0, r.t - 0.06);
+          var x0 = o.x + (o.ex - o.x) * t0, y0 = o.y + (o.ey - o.y) * t0, x1 = o.x + (o.ex - o.x) * t1, y1 = o.y + (o.ey - o.y) * t1;
+          var rg = ctx.createLinearGradient(x0, y0, x1, y1), c = r.gold ? '230,200,122' : '46,161,255';
+          rg.addColorStop(0, 'rgba(' + c + ',0)'); rg.addColorStop(1, 'rgba(' + c + ',' + (0.95 * (1 - refine)).toFixed(3) + ')');
+          ctx.strokeStyle = rg; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        });
+      }
+      var na = 1 - refine;
+      if (na > 0.02) {
+        var phase = motionOK ? ((now - start) % 2600) / 2600 : 0;
+        if (motionOK) {
+          ctx.strokeStyle = 'rgba(230,200,122,' + ((1 - phase) * 0.45 * na).toFixed(3) + ')'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(focal.x, focal.y, 8 + phase * 26, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(230,200,122,' + na.toFixed(3) + ')'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(focal.x, focal.y, 7, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(230,200,122,' + na.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(focal.x, focal.y, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+    var frame = function (now) {
+      var dt = Math.min(64, now - lastT); lastT = now;
+      if (now - pointer.at < 2600) { target.x = pointer.x; target.y = pointer.y; }
+      else {
+        var h = home(), s2 = (now - start) / 1000;
+        target.x = h.x + Math.sin(s2 * 0.35) * W * 0.035; target.y = h.y + Math.cos(s2 * 0.27) * H * 0.06;
+      }
+      var ease = 1 - Math.pow(0.0018, dt / 1000);
+      focal.x += (target.x - focal.x) * ease; focal.y += (target.y - focal.y) * ease;
+      draw(now, dt);
+      if (running) requestAnimationFrame(frame);
+    };
+    var play = function () {
+      var should = motionOK && visible && !document.hidden;
+      if (should && !running) { running = true; lastT = performance.now(); requestAnimationFrame(frame); }
+      else if (!should) running = false;
+    };
+    window.addEventListener('resize', resize);
+    resize();
+    if (motionOK) {
+      var glyph = hero.querySelector('.hero__glyph');
+      var magnets = hero.querySelectorAll('[data-magnetic]');
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.at = performance.now();
+        if (e.pointerType !== 'mouse') return;
+        if (glyph) {
+          var g = glyph.getBoundingClientRect(), dx = (e.clientX - (g.left + g.width / 2)) / r.width, dy = (e.clientY - (g.top + g.height / 2)) / r.height;
+          glyph.style.setProperty('--glyph-r', (dx * 14).toFixed(2) + 'deg');
+          glyph.style.setProperty('--glyph-x', (dx * 10).toFixed(1) + 'px');
+          glyph.style.setProperty('--glyph-y', (dy * 8).toFixed(1) + 'px');
+        }
+        magnets.forEach(function (m) {
+          var b = m.getBoundingClientRect(), mx = e.clientX - (b.left + b.width / 2), my = e.clientY - (b.top + b.height / 2);
+          var pull = Math.hypot(mx, my) < 140 ? 0.22 : 0;
+          m.style.setProperty('--mx', (mx * pull).toFixed(1) + 'px');
+          m.style.setProperty('--my', (my * pull).toFixed(1) + 'px');
+        });
+      }, { passive: true });
+      hero.addEventListener('pointerleave', function () {
+        pointer.at = 0;
+        if (glyph) ['--glyph-r', '--glyph-x', '--glyph-y'].forEach(function (v) { glyph.style.removeProperty(v); });
+        magnets.forEach(function (m) { m.style.removeProperty('--mx'); m.style.removeProperty('--my'); });
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; play(); }).observe(hero);
+      }
+      document.addEventListener('visibilitychange', play);
+      play();
+    }
+  }
+
   /* ---------- Reveal on scroll (works in every browser) ---------- */
   var revealables = document.querySelectorAll('[data-reveal], [data-brake]');
   if (motionOK && 'IntersectionObserver' in window) {
@@ -155,6 +290,132 @@
     });
   }
 
+
+  /* ---------- Area of interest: accessible custom listbox enhancing the native <select> ----------
+     Select-only combobox pattern (WAI-ARIA APG): arrows, Home/End, Enter/Space, Escape, Tab and
+     type-ahead. The native select keeps the value, so validation and submission are unchanged. */
+  var enhanceSelect = function (select) {
+    var wrap = document.createElement('div');
+    wrap.className = 'listbox';
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+    select.setAttribute('tabindex', '-1');
+    select.setAttribute('aria-hidden', 'true');
+    var labelEl = document.getElementById(select.id + '-label');
+    var chev = '<svg class="listbox__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var tick = '<svg class="listbox__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+    var button = document.createElement('div');
+    button.className = 'listbox__button';
+    button.id = select.id + '-combo';
+    button.tabIndex = 0;
+    button.setAttribute('role', 'combobox');
+    button.setAttribute('aria-haspopup', 'listbox');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', select.id + '-listbox');
+    button.setAttribute('aria-labelledby', (labelEl ? labelEl.id + ' ' : '') + button.id);
+    if (select.getAttribute('aria-describedby')) button.setAttribute('aria-describedby', select.getAttribute('aria-describedby'));
+    var panel = document.createElement('ul');
+    panel.className = 'listbox__panel';
+    panel.id = select.id + '-listbox';
+    panel.setAttribute('role', 'listbox');
+    if (labelEl) panel.setAttribute('aria-labelledby', labelEl.id);
+    var opts = Array.prototype.slice.call(select.options).filter(function (o) { return o.value; });
+    var items = opts.map(function (o, i) {
+      var li = document.createElement('li');
+      li.className = 'listbox__option' + (o.value === 'other' ? ' listbox__option--other' : '');
+      li.id = select.id + '-opt-' + o.value;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      li.dataset.value = o.value;
+      var num = o.value === 'other' ? '+' : ('0' + (i + 1));
+      li.innerHTML = '<span class="listbox__num" aria-hidden="true">' + num + '</span><span><strong></strong><small></small></span>' + tick;
+      li.querySelector('strong').textContent = o.text;
+      li.querySelector('small').textContent = o.getAttribute('data-hint') || '';
+      panel.appendChild(li);
+      return li;
+    });
+    wrap.appendChild(button);
+    wrap.appendChild(panel);
+    var active = -1, typed = '', typedAt = 0;
+    var render = function () {
+      var idx = opts.findIndex(function (o) { return o.value === select.value; });
+      items.forEach(function (li, i) { li.setAttribute('aria-selected', String(i === idx)); });
+      if (idx < 0) {
+        button.innerHTML = '<span class="listbox__value is-empty"><strong>Select an area</strong></span>' + chev;
+      } else {
+        var o = opts[idx];
+        button.innerHTML = '<span class="listbox__num" aria-hidden="true">' + (o.value === 'other' ? '+' : '0' + (idx + 1)) + '</span><span class="listbox__value"><strong></strong><small></small></span>' + chev;
+        button.querySelector('strong').textContent = o.text;
+        button.querySelector('small').textContent = o.getAttribute('data-hint') || '';
+      }
+    };
+    var setActive = function (i) {
+      active = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach(function (li, j) { li.classList.toggle('is-active', j === active); });
+      button.setAttribute('aria-activedescendant', items[active].id);
+      var li = items[active], top = li.offsetTop, bottom = top + li.offsetHeight;
+      if (top < panel.scrollTop) panel.scrollTop = top - 8;
+      else if (bottom > panel.scrollTop + panel.clientHeight) panel.scrollTop = bottom - panel.clientHeight + 8;
+    };
+    var isOpen = function () { return wrap.classList.contains('is-open'); };
+    var open = function () {
+      if (isOpen()) return;
+      wrap.classList.add('is-open');
+      button.setAttribute('aria-expanded', 'true');
+      var idx = opts.findIndex(function (o) { return o.value === select.value; });
+      setActive(idx < 0 ? 0 : idx);
+    };
+    var close = function () {
+      wrap.classList.remove('is-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.removeAttribute('aria-activedescendant');
+      items.forEach(function (li) { li.classList.remove('is-active'); });
+    };
+    var choose = function (i) {
+      select.value = opts[i].value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      render();
+      close();
+      button.focus();
+    };
+    button.addEventListener('click', function () { if (isOpen()) close(); else open(); });
+    button.addEventListener('blur', function (e) { if (!wrap.contains(e.relatedTarget)) { close(); select.dispatchEvent(new Event('blur')); } });
+    panel.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    panel.addEventListener('click', function (e) { var li = e.target.closest('.listbox__option'); if (li) choose(items.indexOf(li)); });
+    panel.addEventListener('mousemove', function (e) { var li = e.target.closest('.listbox__option'); if (li && items.indexOf(li) !== active) setActive(items.indexOf(li)); });
+    button.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (!isOpen()) {
+        if (['ArrowDown', 'ArrowUp', 'Enter', ' ', 'Home', 'End'].indexOf(k) > -1) {
+          e.preventDefault(); open();
+          if (k === 'ArrowUp' && select.value === '') setActive(items.length - 1);
+          if (k === 'Home') setActive(0);
+          if (k === 'End') setActive(items.length - 1);
+        }
+        return;
+      }
+      if (k === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (k === 'ArrowUp') { e.preventDefault(); if (e.altKey) choose(active); else setActive(active - 1); }
+      else if (k === 'Home' || k === 'PageUp') { e.preventDefault(); setActive(0); }
+      else if (k === 'End' || k === 'PageDown') { e.preventDefault(); setActive(items.length - 1); }
+      else if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(active); }
+      else if (k === 'Escape') { e.preventDefault(); close(); }
+      else if (k === 'Tab') { choose(active); }
+      else if (k.length === 1 && /\S/.test(k)) {
+        var now = Date.now();
+        typed = (now - typedAt > 700 ? '' : typed) + k.toLowerCase(); typedAt = now;
+        var hit = opts.findIndex(function (o) { return o.text.toLowerCase().indexOf(typed) === 0; });
+        if (hit > -1) setActive(hit);
+      }
+    });
+    document.addEventListener('pointerdown', function (e) { if (isOpen() && !wrap.contains(e.target)) close(); });
+    if (labelEl) labelEl.addEventListener('click', function (e) { e.preventDefault(); button.focus(); });
+    select.addEventListener('change', render);
+    if (select.form) select.form.addEventListener('reset', function () { setTimeout(render, 0); });
+    render();
+    return button;
+  };
+
   /* ---------- Contact form: real submission via Web3Forms, with validation ---------- */
   var form = document.getElementById('contact-form');
   if (form) {
@@ -164,6 +425,9 @@
     if (interestParam && select && select.querySelector('option[value="' + interestParam.replace(/[^a-z-]/g, '') + '"]')) {
       select.value = interestParam;
     }
+
+    var combo = select && select.hasAttribute('data-enhance') ? enhanceSelect(select) : null;
+    var focusTarget = function (name) { return name === 'interest' && combo ? combo : form.elements[name]; };
 
     var status = document.getElementById('form-status');
     var summary = document.getElementById('form-summary');
@@ -186,6 +450,7 @@
       var msg = rules[name]((input.value || '').trim());
       var err = document.getElementById(name + '-error');
       input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (name === 'interest' && combo) combo.setAttribute('aria-invalid', msg ? 'true' : 'false');
       if (err) {
         err.textContent = msg;
         err.classList.toggle('is-shown', !!msg);
@@ -222,6 +487,13 @@
         summary.querySelector('ul').innerHTML = errors.map(function (er) {
           return '<li><a href="#' + er.name + '">' + escapeHtml(er.msg) + '</a></li>';
         }).join('');
+        summary.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            var t = focusTarget(a.getAttribute('href').slice(1));
+            t.focus(); t.scrollIntoView({ block: 'center' });
+          });
+        });
         summary.focus();
         return;
       }
@@ -258,6 +530,7 @@
             showStatus('success', '<strong>Thank you, ' + escapeHtml(payload.name) + '.</strong> Your enquiry has been sent and we will reply within one business day.');
             form.reset();
             Object.keys(rules).forEach(function (n) { form.elements[n].removeAttribute('aria-invalid'); touched[n] = false; });
+            if (combo) combo.removeAttribute('aria-invalid');
           } else {
             var reason = r.body && r.body.message ? ' (' + escapeHtml(String(r.body.message)) + ')' : '';
             showStatus('error', '<strong>Your enquiry was not sent.</strong> Something went wrong on our side' + reason + '. Your details are still in the form, so please try again, or email <a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a>.');

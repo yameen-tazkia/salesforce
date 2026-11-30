@@ -34,6 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&amp;text=TAZKIANELGC&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="preload" href="assets/img/visuals.svg" as="image" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png" />
@@ -55,7 +56,6 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="experience.html">Experience</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
       </nav>
@@ -75,8 +75,7 @@
       <a href="index.html" style="--i:0"><span>01</span>Home</a>
       <a href="about.html" style="--i:1"><span>02</span>About</a>
       <a href="services.html" style="--i:2"><span>03</span>Services</a>
-      <a href="experience.html" style="--i:3"><span>04</span>Experience</a>
-      <a href="contact.html" style="--i:4" aria-current="page"><span>05</span>Contact</a>
+      <a href="contact.html" style="--i:3" aria-current="page"><span>04</span>Contact</a>
     </nav>
     <div class="nav__overlay-foot">
       <p>Start a conversation: <a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a></p>
@@ -135,27 +134,25 @@
               <p class="field__error" id="email-error"></p>
             </div>
           </div>
-          <div class="form__row">
-            <div class="field">
+          <div class="field">
               <label for="company">Company</label>
               <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-error" />
               <p class="field__error" id="company-error"></p>
-            </div>
-            <div class="field">
-              <label for="interest">Area of interest</label>
-              <select id="interest" name="interest" required aria-describedby="interest-error">
+          </div>
+          <div class="field">
+              <label for="interest" id="interest-label">Area of interest</label>
+              <select id="interest" name="interest" required aria-describedby="interest-error" data-enhance="listbox">
                 <option value="" disabled selected>Select an area</option>
-                  <option value="strategy">AI Strategy, Adoption and Cross-Cloud Expertise</option>
-                  <option value="service">Agentforce for Service</option>
-                  <option value="sales">Agentforce for Sales</option>
-                  <option value="automation">Salesforce AI and Intelligent Automation</option>
-                  <option value="slack">Slack and Workflow Intelligence</option>
-                  <option value="monitoring">Post Go-Live Monitoring</option>
-                  <option value="managed">Managed Services</option>
-                <option value="other">Something else</option>
+                  <option value="strategy" data-hint="Vision, readiness, roadmap and governance">AI Strategy, Adoption and Cross-Cloud Expertise</option>
+                  <option value="service" data-hint="Intelligent service agents and case handling">Agentforce for Service</option>
+                  <option value="sales" data-hint="Sales agents, qualification and opportunity support">Agentforce for Sales</option>
+                  <option value="automation" data-hint="AI-powered workflows across your clouds">Salesforce AI and Intelligent Automation</option>
+                  <option value="slack" data-hint="Connected teams, approvals and productivity">Slack and Workflow Intelligence</option>
+                  <option value="monitoring" data-hint="Agent Analytics, performance and refinement">Post Go-Live Monitoring</option>
+                  <option value="managed" data-hint="Ongoing platform administration and support">Managed Services</option>
+                <option value="other" data-hint="Tell us more in your message">Something else</option>
               </select>
               <p class="field__error" id="interest-error"></p>
-            </div>
           </div>
           <div class="field">
             <label for="message">Message</label>
@@ -176,7 +173,7 @@
     <div class="wrap">
       <div class="footer__grid">
         <div class="footer__brand">
-          <picture><source srcset="assets/img/brand/logo-stacked.webp" type="image/webp" /><img src="assets/img/brand/logo-stacked.png" alt="Tazkia Intelligence" width="220" height="116" loading="lazy" /></picture>
+          <picture><source srcset="assets/img/brand/brain-mark.webp" type="image/webp" /><img src="assets/img/brand/brain-mark.png" alt="Tazkia Intelligence" width="88" height="78" loading="lazy" /></picture>
           <p>A Salesforce and AI consultancy helping organisations across the Gulf become agentic AI enterprises.</p>
         </div>
         <div>
@@ -185,7 +182,6 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="experience.html">Experience</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -209,7 +205,7 @@
           </ul>
         </div>
       </div>
-      <p class="footer__word" aria-hidden="true">Tazkia <span>Intelligence</span></p>
+      <p class="wordmark footer__wordmark" aria-hidden="true"><span class="wordmark__a">TAZKI</span><span class="wordmark__gold">A</span><span class="wordmark__b"><span class="wordmark__gold">I</span>NTELLIGENCE</span></p>
       <div class="footer__legal">
         <p>&copy; <span id="year">2026</span> Tazkia Intelligence. All rights reserved.</p>
         <p>Salesforce, Agentforce, Slack and related marks are trademarks of Salesforce, Inc.</p>
