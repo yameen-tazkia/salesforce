@@ -143,8 +143,11 @@
         var h = home(), s2 = (now - start) / 1000;
         target.x = h.x + Math.sin(s2 * 0.35) * W * 0.035; target.y = h.y + Math.cos(s2 * 0.27) * H * 0.06;
       }
-      var ease = 1 - Math.pow(0.0018, dt / 1000);
-      focal.x += (target.x - focal.x) * ease; focal.y += (target.y - focal.y) * ease;
+      if (now - pointer.at < 2600) { focal.x = pointer.x; focal.y = pointer.y; }
+      else {
+        var ease = 1 - Math.pow(0.02, dt / 1000);
+        focal.x += (target.x - focal.x) * ease; focal.y += (target.y - focal.y) * ease;
+      }
       draw(now, dt);
       if (running) requestAnimationFrame(frame);
     };
@@ -153,14 +156,16 @@
       if (should && !running) { running = true; lastT = performance.now(); requestAnimationFrame(frame); }
       else if (!should) running = false;
     };
-    window.addEventListener('resize', resize);
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
+    else window.addEventListener('resize', resize);
     resize();
     if (motionOK) {
       var glyph = hero.querySelector('.hero__glyph');
       var magnets = hero.querySelectorAll('[data-magnetic]');
       hero.addEventListener('pointermove', function (e) {
-        var r = hero.getBoundingClientRect();
+        var r = canvas.getBoundingClientRect();
         pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.at = performance.now();
+        if (!running) play();
         if (e.pointerType !== 'mouse') return;
         if (glyph) {
           var g = glyph.getBoundingClientRect(), dx = (e.clientX - (g.left + g.width / 2)) / r.width, dy = (e.clientY - (g.top + g.height / 2)) / r.height;
@@ -322,15 +327,13 @@
     var opts = Array.prototype.slice.call(select.options).filter(function (o) { return o.value; });
     var items = opts.map(function (o, i) {
       var li = document.createElement('li');
-      li.className = 'listbox__option' + (o.value === 'other' ? ' listbox__option--other' : '');
+      li.className = 'listbox__option';
       li.id = select.id + '-opt-' + o.value;
       li.setAttribute('role', 'option');
       li.setAttribute('aria-selected', 'false');
       li.dataset.value = o.value;
-      var num = o.value === 'other' ? '+' : ('0' + (i + 1));
-      li.innerHTML = '<span class="listbox__num" aria-hidden="true">' + num + '</span><span><strong></strong><small></small></span>' + tick;
+      li.innerHTML = '<span class="listbox__num" aria-hidden="true">0' + (i + 1) + '</span><strong></strong>' + tick;
       li.querySelector('strong').textContent = o.text;
-      li.querySelector('small').textContent = o.getAttribute('data-hint') || '';
       panel.appendChild(li);
       return li;
     });
@@ -344,9 +347,8 @@
         button.innerHTML = '<span class="listbox__value is-empty"><strong>Select an area</strong></span>' + chev;
       } else {
         var o = opts[idx];
-        button.innerHTML = '<span class="listbox__num" aria-hidden="true">' + (o.value === 'other' ? '+' : '0' + (idx + 1)) + '</span><span class="listbox__value"><strong></strong><small></small></span>' + chev;
+        button.innerHTML = '<span class="listbox__num" aria-hidden="true">0' + (idx + 1) + '</span><span class="listbox__value"><strong></strong></span>' + chev;
         button.querySelector('strong').textContent = o.text;
-        button.querySelector('small').textContent = o.getAttribute('data-hint') || '';
       }
     };
     var setActive = function (i) {
@@ -364,6 +366,12 @@
       button.setAttribute('aria-expanded', 'true');
       var idx = opts.findIndex(function (o) { return o.value === select.value; });
       setActive(idx < 0 ? 0 : idx);
+      // bring the whole list into view (small screens) without pushing the field off the top
+      requestAnimationFrame(function () {
+        var overflow = panel.getBoundingClientRect().bottom - window.innerHeight + 16;
+        var room = button.getBoundingClientRect().top - 96;
+        if (overflow > 0) window.scrollBy({ top: Math.min(overflow, room), behavior: motionOK ? 'smooth' : 'auto' });
+      });
     };
     var close = function () {
       wrap.classList.remove('is-open');
