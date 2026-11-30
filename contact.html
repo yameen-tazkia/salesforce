@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VBP9VLNKF"></script>
@@ -10,159 +10,209 @@
     gtag('config', 'G-8VBP9VLNKF');
   </script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact - Tazkia Intelligence</title>
-  <meta name="description" content="Contact Tazkia Intelligence to discuss your AI vision, governance, and Agentforce roadmap. Supporting enterprises across the UAE, Saudi Arabia, and the wider GCC." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Tazkia Intelligence</title>
+  <meta name="description" content="Start a conversation with Tazkia Intelligence about AI strategy, Agentforce, Salesforce automation, monitoring or managed services." />
+  <meta name="theme-color" content="#060a1f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tazkia Intelligence" />
+  <meta property="og:title" content="Contact | Tazkia Intelligence" />
+  <meta property="og:description" content="Start a conversation with Tazkia Intelligence about AI strategy, Agentforce, Salesforce automation, monitoring or managed services." />
+  <meta name="twitter:card" content="summary" />
+  <!-- Motion gate (Motion Design Studio convention): scroll-driven animation runs only with
+       browser support and no reduced-motion preference; otherwise every section is static. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        d.classList.add('js-motion');
+        if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) d.setAttribute('data-live', '');
+      }
+      setTimeout(function () { if (!window.__tazkiaReady) { d.classList.remove('js-motion'); d.removeAttribute('data-live'); } }, 3000);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preload" href="assets/img/visuals.svg" as="image" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
 </head>
-<body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="Tazkia Intelligence - Home">
-        <img src="assets/img/logo.png" alt="Tazkia Intelligence" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid';this.nextElementSibling.nextElementSibling.style.display='inline-flex';" />
-        <span class="brand-mark" aria-hidden="true" style="display:none;">T</span>
-        <span class="brand-name" style="display:none;">Tazkia<span>Intelligence</span></span>
+<body data-page="contact.html">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="site-nav">
+    <div class="wrap nav__bar">
+      <a class="nav__logo" href="index.html" aria-label="Tazkia Intelligence, home">
+        <picture><source srcset="assets/img/brand/logo-horizontal.webp" type="image/webp" /><img src="assets/img/brand/logo-horizontal.png" alt="Tazkia Intelligence" width="254" height="46" /></picture>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
       </nav>
-      <a href="contact.html" class="btn btn-primary nav-cta">Let's Talk</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      <a class="btn nav__cta" href="contact.html"><span class="btn__dot" aria-hidden="true"></span>Let's Talk</a>
+      <button class="btn btn--ghost nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="btn__dot" aria-hidden="true"></span>Menu</button>
     </div>
   </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">Contact</span>
-        <h1>Let's build your <span class="gradient-text">Agentforce</span> advantage</h1>
-        <p>Whether you're defining your AI vision, scoping a first Agentforce pilot, or scaling agents across the enterprise, tell us where we can help. We typically reply within one business day to schedule a discovery call.</p>
+  <div class="nav__overlay" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="nav__overlay-top">
+      <a class="nav__logo" href="index.html" aria-label="Tazkia Intelligence, home">
+        <picture><source srcset="assets/img/brand/logo-horizontal.webp" type="image/webp" /><img src="assets/img/brand/logo-horizontal.png" alt="Tazkia Intelligence" width="254" height="46" /></picture>
+      </a>
+      <button class="btn btn--ghost nav__close" type="button"><span class="btn__dot" aria-hidden="true"></span>Close</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="index.html" style="--i:0"><span>01</span>Home</a>
+      <a href="about.html" style="--i:1"><span>02</span>About</a>
+      <a href="services.html" style="--i:2"><span>03</span>Services</a>
+      <a href="experience.html" style="--i:3"><span>04</span>Experience</a>
+      <a href="contact.html" style="--i:4" aria-current="page"><span>05</span>Contact</a>
+    </nav>
+    <div class="nav__overlay-foot">
+      <p>Start a conversation: <a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a></p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero ground-night" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow">Contact</p>
+        <h1 id="page-title">Let's Talk</h1>
+        <p class="lead">Tell us where you are on your AI journey. Whether you are shaping a strategy, preparing your data or ready to put agents to work, we will help you find the right next step.</p>
       </div>
+      <span class="page-hero__rule" aria-hidden="true"></span>
     </section>
 
-    <section class="contact-section">
-      <div class="container">
-        <div class="contact-grid">
-          <aside class="contact-info reveal">
-            <div class="info-card">
-              <h4>Email</h4>
-              <a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a>
-            </div>
-            <div class="info-card">
-              <h4>How we engage</h4>
-              <p style="margin:0;">Remote-first, on-site when it matters.<br /><span class="muted">Supporting enterprises across the UAE, Saudi Arabia, and the GCC.</span></p>
-            </div>
-            <div class="info-card">
-              <h4>What to expect</h4>
-              <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;">
-                <li class="muted">- Reply within one business day</li>
-                <li class="muted">- 30-minute discovery call</li>
-                <li class="muted">- Tailored next-step proposal</li>
-              </ul>
-            </div>
-          </aside>
+    <section class="section ground-night" aria-label="Contact details and enquiry form" style="padding-top:clamp(64px,7vw,104px)">
+      <div class="wrap contact">
+        <aside class="contact__aside">
+          <div>
+            <p class="eyebrow">Email us directly</p>
+            <a class="contact__email" href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a>
+          </div>
+          <div>
+            <p class="eyebrow">What to expect</p>
+            <ol class="expect">
+              <li><span>01</span>A reply within one business day</li>
+              <li><span>02</span>A 30-minute discovery conversation</li>
+              <li><span>03</span>A tailored proposal for your next step</li>
+            </ol>
+          </div>
+          <p class="muted">We work with organisations across the UAE, Saudi Arabia and the wider GCC, remotely and on site when it matters.</p>
+        </aside>
 
-          <form
-            id="contact-form"
-            class="form reveal"
-            action="https://api.web3forms.com/submit"
-            method="POST"
-            novalidate>
-            <!-- Web3Forms configuration -->
-            <input type="hidden" name="access_key" value="4dd13c99-94da-4ad3-88e7-c930ca7f783e" />
-            <input type="hidden" name="subject" value="New enquiry from tazkiaintelligence.com" />
-            <input type="hidden" name="from_name" value="Tazkia Intelligence Website" />
-            <!-- Honeypot: bots tick this; humans never see it. -->
-            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none;" />
+        <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate aria-labelledby="form-title">
+          <h2 class="h3" id="form-title">Send us an enquiry</h2>
+          <div class="form__summary" id="form-summary" role="alert" tabindex="-1" hidden>
+            <h2>Please check the following</h2>
+            <ul></ul>
+          </div>
+          <!-- Web3Forms: enquiries are delivered to the inbox that owns this access key. -->
+          <input type="hidden" name="access_key" value="4dd13c99-94da-4ad3-88e7-c930ca7f783e" />
+          <input type="hidden" name="from_name" value="Tazkia Intelligence website" />
+          <input type="hidden" name="subject" value="New enquiry from tazkiaintelligence.com" />
+          <div class="botcheck" aria-hidden="true"><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
 
+          <div class="form__row">
             <div class="field">
-              <label for="name">Full name</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+              <p class="field__error" id="name-error"></p>
             </div>
             <div class="field">
-              <label for="email">Work email</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+              <label for="email">Business email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="email-error" />
+              <p class="field__error" id="email-error"></p>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-error" />
+              <p class="field__error" id="company-error"></p>
             </div>
             <div class="field">
-              <label for="company">Company <span class="muted" style="font-weight:400;">(optional)</span></label>
-              <input id="company" name="company" type="text" autocomplete="organisation" placeholder="Company name" />
-            </div>
-            <div class="field">
-              <label for="topic">How can we help?</label>
-              <select id="topic" name="topic">
-                <option value="agentforce-service">Agentforce for Service</option>
-                <option value="agentforce-sales">Agentforce for Sales</option>
-                <option value="customer-engagement">AI Customer Engagement, Slack &amp; Marketing</option>
-                <option value="case-management">Intelligent Case Management</option>
-                <option value="security-governance">Security, Trust &amp; AI Governance</option>
-                <option value="monitoring">Monitoring, Reporting &amp; Post-Go-Live</option>
-                <option value="strategy">AI Strategy &amp; Adoption</option>
+              <label for="interest">Area of interest</label>
+              <select id="interest" name="interest" required aria-describedby="interest-error">
+                <option value="" disabled selected>Select an area</option>
+                  <option value="strategy">AI Strategy, Adoption and Cross-Cloud Expertise</option>
+                  <option value="service">Agentforce for Service</option>
+                  <option value="sales">Agentforce for Sales</option>
+                  <option value="automation">Salesforce AI and Intelligent Automation</option>
+                  <option value="slack">Slack and Workflow Intelligence</option>
+                  <option value="monitoring">Post Go-Live Monitoring</option>
+                  <option value="managed">Managed Services</option>
                 <option value="other">Something else</option>
               </select>
+              <p class="field__error" id="interest-error"></p>
             </div>
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="A few sentences about what you're looking to achieve" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-arrow">Send message</button>
-            <div class="form-status" role="status" aria-live="polite"></div>
-          </form>
-        </div>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required aria-describedby="message-hint message-error"></textarea>
+            <p class="field__hint" id="message-hint">A few sentences about what you would like to achieve.</p>
+            <p class="field__error" id="message-error"></p>
+          </div>
+          <div class="form__foot">
+            <p class="field__hint">All fields are required. We use your details only to respond to your enquiry.</p>
+            <button class="btn" type="submit"><span class="btn__dot" aria-hidden="true"></span><span class="btn__label">Send enquiry</span></button>
+          </div>
+          <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </form>
       </div>
     </section>
   </main>
-
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand brand-footer">
-            <img src="assets/img/logo.png" alt="Tazkia Intelligence" class="brand-logo brand-logo-footer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid';this.nextElementSibling.nextElementSibling.style.display='inline-flex';" />
-            <span class="brand-mark" aria-hidden="true" style="display:none;">T</span>
-            <span class="brand-name" style="display:none;">Tazkia<span>Intelligence</span></span>
-          </a>
-          <p style="margin-top:14px;">An AI-native partner helping Gulf enterprises define their AI vision, establish governance, and deploy trusted Agentforce solutions.</p>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <picture><source srcset="assets/img/brand/logo-stacked.webp" type="image/webp" /><img src="assets/img/brand/logo-stacked.png" alt="Tazkia Intelligence" width="220" height="116" loading="lazy" /></picture>
+          <p>A Salesforce and AI consultancy helping organisations across the Gulf become agentic AI enterprises.</p>
         </div>
         <div>
-          <h5>Company</h5>
+          <h2>Explore</h2>
           <ul>
-            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
+            <li><a href="experience.html">Experience</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h5>Capabilities</h5>
+          <h2>Capabilities</h2>
           <ul>
-            <li><a href="services.html">Agentforce for Service</a></li>
-            <li><a href="services.html">Agentforce for Sales</a></li>
-            <li><a href="services.html">AI Strategy &amp; Readiness</a></li>
-            <li><a href="services.html">Slack &amp; Workflow Integration</a></li>
-            <li><a href="services.html">Reporting &amp; Monitoring</a></li>
+            <li><a href="services.html#strategy">AI Strategy, Adoption and Cross-Cloud Expertise</a></li>
+            <li><a href="services.html#service">Agentforce for Service</a></li>
+            <li><a href="services.html#sales">Agentforce for Sales</a></li>
+            <li><a href="services.html#automation">Salesforce AI and Intelligent Automation</a></li>
+            <li><a href="services.html#slack">Slack and Workflow Intelligence</a></li>
+            <li><a href="services.html#monitoring">Post Go-Live Monitoring</a></li>
+            <li><a href="services.html#managed">Managed Services</a></li>
           </ul>
         </div>
         <div>
-          <h5>Contact</h5>
+          <h2>Contact</h2>
           <ul>
             <li><a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a></li>
-            <li><span class="muted">UAE &middot; Saudi Arabia &middot; GCC</span></li>
+            <li><a href="contact.html">Let's Talk</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> Tazkia Intelligence. All rights reserved.</span>
+      <p class="footer__word" aria-hidden="true">Tazkia <span>Intelligence</span></p>
+      <div class="footer__legal">
+        <p>&copy; <span id="year">2026</span> Tazkia Intelligence. All rights reserved.</p>
+        <p>Salesforce, Agentforce, Slack and related marks are trademarks of Salesforce, Inc.</p>
       </div>
     </div>
   </footer>

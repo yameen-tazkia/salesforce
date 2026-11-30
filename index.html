@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VBP9VLNKF"></script>
@@ -10,425 +10,501 @@
     gtag('config', 'G-8VBP9VLNKF');
   </script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tazkia Intelligence - AI-Native Partner for Salesforce &amp; Agentforce</title>
-  <meta name="description" content="Tazkia Intelligence helps Gulf enterprises define their AI vision, establish governance, and deploy trusted Agentforce solutions that deliver measurable business outcomes." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tazkia Intelligence | Salesforce and AI consultancy for the Gulf</title>
+  <meta name="description" content="Tazkia Intelligence helps organisations across the Gulf define their AI vision, establish trusted foundations and unlock the potential of Salesforce and Agentforce." />
+  <meta name="theme-color" content="#060a1f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tazkia Intelligence" />
+  <meta property="og:title" content="Tazkia Intelligence | Salesforce and AI consultancy for the Gulf" />
+  <meta property="og:description" content="Tazkia Intelligence helps organisations across the Gulf define their AI vision, establish trusted foundations and unlock the potential of Salesforce and Agentforce." />
+  <meta name="twitter:card" content="summary" />
+  <!-- Motion gate (Motion Design Studio convention): scroll-driven animation runs only with
+       browser support and no reduced-motion preference; otherwise every section is static. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        d.classList.add('js-motion');
+        if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) d.setAttribute('data-live', '');
+      }
+      setTimeout(function () { if (!window.__tazkiaReady) { d.classList.remove('js-motion'); d.removeAttribute('data-live'); } }, 3000);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preload" href="assets/img/visuals.svg" as="image" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
 </head>
-<body>
-  <!-- Navigation -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="Tazkia Intelligence - Home">
-        <img src="assets/img/logo.png" alt="Tazkia Intelligence" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid';this.nextElementSibling.nextElementSibling.style.display='inline-flex';" />
-        <span class="brand-mark" aria-hidden="true" style="display:none;">T</span>
-        <span class="brand-name" style="display:none;">Tazkia<span>Intelligence</span></span>
+<body data-page="index.html">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="site-nav">
+    <div class="wrap nav__bar">
+      <a class="nav__logo" href="index.html" aria-label="Tazkia Intelligence, home">
+        <picture><source srcset="assets/img/brand/logo-horizontal.webp" type="image/webp" /><img src="assets/img/brand/logo-horizontal.png" alt="Tazkia Intelligence" width="254" height="46" /></picture>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="about.html">About Us</a></li>
+          <li><a href="experience.html">Experience</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <a href="contact.html" class="btn btn-primary nav-cta">Let's Talk</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      <a class="btn nav__cta" href="contact.html"><span class="btn__dot" aria-hidden="true"></span>Let's Talk</a>
+      <button class="btn btn--ghost nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="btn__dot" aria-hidden="true"></span>Menu</button>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true">
-        <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="node" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#2ea1ff" stop-opacity="1" />
-              <stop offset="100%" stop-color="#2ea1ff" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2ea1ff" stop-opacity="0.6" />
-              <stop offset="100%" stop-color="#18e0c8" stop-opacity="0.05" />
-            </linearGradient>
-          </defs>
-          <g stroke="url(#line)" stroke-width="0.7" fill="none">
-            <path d="M120,560 L320,420 L520,520 L740,360 L960,470 L1180,300 L1340,420" />
-            <path d="M80,200 L260,310 L460,220 L680,330 L900,200 L1120,300 L1320,180" />
-            <path d="M200,640 L420,560 L640,620 L860,540 L1080,610 L1300,540" />
-            <path d="M40,420 L240,340 L420,420 L640,330 L820,420 L1040,330 L1260,420" />
-          </g>
-          <g fill="url(#node)">
-            <circle cx="320" cy="420" r="6" />
-            <circle cx="740" cy="360" r="8" />
-            <circle cx="1180" cy="300" r="7" />
-            <circle cx="260" cy="310" r="5" />
-            <circle cx="900" cy="200" r="9" />
-            <circle cx="640" cy="620" r="6" />
-            <circle cx="240" cy="340" r="5" />
-            <circle cx="1040" cy="330" r="7" />
-            <circle cx="460" cy="220" r="5" />
-            <circle cx="1120" cy="300" r="6" />
-          </g>
-        </svg>
+  <div class="nav__overlay" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="nav__overlay-top">
+      <a class="nav__logo" href="index.html" aria-label="Tazkia Intelligence, home">
+        <picture><source srcset="assets/img/brand/logo-horizontal.webp" type="image/webp" /><img src="assets/img/brand/logo-horizontal.png" alt="Tazkia Intelligence" width="254" height="46" /></picture>
+      </a>
+      <button class="btn btn--ghost nav__close" type="button"><span class="btn__dot" aria-hidden="true"></span>Close</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="index.html" style="--i:0" aria-current="page"><span>01</span>Home</a>
+      <a href="about.html" style="--i:1"><span>02</span>About</a>
+      <a href="services.html" style="--i:2"><span>03</span>Services</a>
+      <a href="experience.html" style="--i:3"><span>04</span>Experience</a>
+      <a href="contact.html" style="--i:4"><span>05</span>Contact</a>
+    </nav>
+    <div class="nav__overlay-foot">
+      <p>Start a conversation: <a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a></p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Opening -->
+    <section class="hero ground-night" aria-labelledby="hero-title">
+      <div class="hero__field" aria-hidden="true">
+        <span class="field-line" style="--i:0;--a:-21deg;--y:-154px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:1;--a:-18deg;--y:-132px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:2;--a:-15deg;--y:-110px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:3;--a:-12deg;--y:-88px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:4;--a:-9deg;--y:-66px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:5;--a:-6deg;--y:-44px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:6;--a:-3deg;--y:-22px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:7;--a:0deg;--y:0px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:8;--a:3deg;--y:22px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:9;--a:6deg;--y:44px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:10;--a:9deg;--y:66px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:11;--a:12deg;--y:88px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:12;--a:15deg;--y:110px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:13;--a:18deg;--y:132px"><span class="field-line__runner"></span></span>
+        <span class="field-line" style="--i:14;--a:21deg;--y:154px"><span class="field-line__runner"></span></span>
+        <span class="field-node"></span>
       </div>
-      <div class="container hero-inner">
-        <div class="hero-brand" aria-hidden="true">
-          <span class="hero-brand-glow"></span>
-          <img src="assets/img/logo.png" alt="" class="hero-brand-mark" />
+      <div class="wrap hero__inner">
+        <p class="eyebrow" data-hero-rise style="--d:0s">Salesforce · Agentforce · Responsible AI</p>
+        <h1 class="hero__title" id="hero-title"><span style="--i:0">Intelligence</span><picture><source srcset="assets/img/brand/brain-mark.webp" type="image/webp" /><img class="hero__glyph" src="assets/img/brand/brain-mark.png" alt="" width="500" height="445" /></picture> <span style="--i:1">that</span> <span style="--i:2">moves</span> <span class="quiet" style="--i:3">your</span><span class="hero__signal" aria-hidden="true"></span> <span class="quiet" style="--i:4">enterprise</span> <span class="quiet" style="--i:5">forward.</span></h1>
+        <div class="hero__body">
+          <p class="lead" data-hero-rise style="--d:.5s">We help organisations across the Gulf define their AI vision, establish trusted foundations and unlock the potential of Salesforce and Agentforce.</p>
+          <div class="actions" data-hero-rise style="--d:.62s">
+            <a class="btn" href="contact.html"><span class="btn__dot" aria-hidden="true"></span>Let's Talk <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="link" href="services.html">Explore our services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </div>
-        <span class="eyebrow">Salesforce &middot; Agentforce &middot; AI</span>
-        <h1>Unlocking AI potential for <span class="gradient-text">Salesforce enterprises</span></h1>
-        <p class="lead">An AI-native partner for Salesforce and Agentforce transformation, helping Gulf enterprises define their AI vision, establish governance, and deploy trusted agents that deliver measurable business outcomes.</p>
-        <div class="hero-actions">
-          <a href="contact.html" class="btn btn-primary btn-arrow">Let's Talk</a>
-          <a href="services.html" class="btn btn-ghost">Explore Services</a>
-        </div>
-        <div class="hero-meta" aria-label="Highlights">
-          <div class="stat"><strong>Strategy</strong><span>Vision through execution</span></div>
-          <div class="stat"><strong>Trust</strong><span>Governance by design</span></div>
-          <div class="stat"><strong>Outcomes</strong><span>Measured in business value</span></div>
-        </div>
+        <ul class="hero__foot" data-hero-rise style="--d:.78s">
+          <li><span class="num">01</span><strong>Define your AI vision</strong>Strategy, readiness and a roadmap tied to outcomes</li>
+          <li><span class="num">02</span><strong>Establish trusted foundations</strong>Data 360, governance and responsible AI oversight</li>
+          <li><span class="num">03</span><strong>Deliver with Agentforce</strong>Agents designed with your teams and measured after launch</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Value Proposition -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Why Tazkia Intelligence</span>
-          <h2>From AI vision to trusted execution.</h2>
-          <p>We don't bolt AI onto legacy delivery. Every engagement starts with a clear vision, embeds governance from day one, and ends in trusted agents delivering measurable business outcomes.</p>
-        </div>
-        <div class="values reveal">
-          <div class="value">
-            <strong>Vision and roadmap</strong>
-            <p>Every build starts with a defined AI vision, prioritised use cases, and a roadmap that connects strategy to business outcomes.</p>
-          </div>
-          <div class="value">
-            <strong>Governance by design</strong>
-            <p>Einstein Trust Layer, agent guardrails, and human-in-the-loop oversight built in from day one. Trusted AI by default.</p>
-          </div>
-          <div class="value">
-            <strong>Trusted Agentforce</strong>
-            <p>Agentic AI and Agentforce at the heart of every solution, engineered for the security and scale Gulf enterprises require.</p>
-          </div>
-          <div class="value">
-            <strong>Outcomes-first</strong>
-            <p>Lean delivery, senior practitioners, and impact measured in efficiency, revenue, and time-to-value.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Human + AI Collaboration -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Human + AI Collaboration</span>
-          <h2>AI that augments your team, not replaces them</h2>
-          <p>We architect trusted Salesforce systems where Agentforce handles the routine and your people own the meaningful. Dramatic efficiency gains, with governance and judgement intact.</p>
-        </div>
-        <div class="collab-grid reveal">
-          <article class="collab-card collab-human">
-            <span class="collab-tag">Your Team</span>
-            <h3>Owns the meaningful</h3>
-            <ul>
-              <li>Judgement on complex, ambiguous decisions</li>
-              <li>Customer relationships, empathy, and trust</li>
-              <li>Creative direction and strategic intent</li>
-              <li>Final approvals and edge-case resolution</li>
-            </ul>
-          </article>
-          <div class="collab-connector" aria-hidden="true">
-            <div class="connector-rail">
-              <span class="connector-dot connector-dot-1"></span>
-              <span class="connector-dot connector-dot-2"></span>
-              <span class="connector-dot connector-dot-3"></span>
-            </div>
-            <span class="connector-label">collaborate in the flow of work</span>
-          </div>
-          <article class="collab-card collab-ai">
-            <span class="collab-tag">AI Agents</span>
-            <h3>Handle the routine</h3>
-            <ul>
-              <li>Research, summarisation, and first-draft generation</li>
-              <li>Lead qualification, case triage, and routing</li>
-              <li>CRM hygiene, follow-ups, and data enrichment</li>
-              <li>Knowledge retrieval, answers, and next-best actions</li>
-            </ul>
-          </article>
-        </div>
-        <div class="collab-outcomes reveal">
-          <div class="outcome-pill"><strong>30-60%</strong><span>Routine work automated</span></div>
-          <div class="outcome-pill"><strong>2-5×</strong><span>Faster cycle times</span></div>
-          <div class="outcome-pill"><strong>Hours → Seconds</strong><span>For first-pass work</span></div>
-          <div class="outcome-pill"><strong>Human-in-loop</strong><span>By design, end-to-end</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Overview -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Services</span>
-          <h2>What we deliver</h2>
-          <p>From AI vision and data foundations through governance to trusted Agentforce deployment and measured outcomes. Strongest emphasis on Service Cloud, Sales Cloud, and Data Cloud, with broader ecosystem expertise across Experience Cloud, Marketing Cloud, Slack, Tableau, Tableau Next, and Agent Analytics.</p>
-        </div>
-        <div class="grid grid-3 reveal">
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <!-- headset / service agent -->
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 1 1 16 0"/><path d="M4 13v3a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 0z"/><path d="M20 13v3a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 0z"/><path d="M17 18v1a2 2 0 0 1-2 2h-2"/></svg>
-            </div>
-            <h3>Agentforce for Service</h3>
-            <p>Autonomous service agents that deflect routine queries, triage cases, and hand off seamlessly to your team for the complex work.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <!-- pipeline / growth chart -->
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V11"/><path d="M10 21V7"/><path d="M15 21v-9"/><path d="M20 21V4"/><path d="M3 7l5-4 4 3 5-5"/></svg>
-            </div>
-            <h3>Agentforce for Sales</h3>
-            <p>AI assistants that qualify leads, surface next-best actions, and automate the admin so your sellers spend more time with customers.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <!-- shield / trust -->
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3>Security, Trust &amp; AI Governance</h3>
-            <p>Guardrails, the Einstein Trust Layer, monitoring, and responsible AI frameworks so enterprises can adopt agents with confidence.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <!-- conversation / engagement bubble with spark -->
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M12 8v3"/><path d="M12 14h.01"/></svg>
-            </div>
-            <h3>AI Customer Engagement &amp; Slack</h3>
-            <p>Multilingual, knowledge-grounded conversations across web, messaging, and Slack, with Agentforce productivity in the flow of work.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <!-- dashboard / analytics -->
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/><path d="M13 14h4"/><path d="M13 17h2"/></svg>
-            </div>
-            <h3>Monitoring, Reporting &amp; Post-Go-Live</h3>
-            <p>Agent performance tracking with Agent Analytics, executive reporting with Tableau Next, and continuous improvement so AI keeps getting better after go-live.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <!-- roadmap / compass -->
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            </div>
-            <h3>AI Strategy &amp; Adoption</h3>
-            <p>Readiness assessment, prioritised use cases, and AI literacy so the people working with agents are confident, productive, and trusted.</p>
-          </article>
-        </div>
-        <div class="text-center" style="margin-top:36px;">
-          <a href="services.html" class="btn btn-ghost btn-arrow">See all services</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Salesforce + Agentforce orchestration -->
-    <section>
-      <div class="container">
-        <div class="focus reveal">
+    <!-- Introduction and practice -->
+    <section class="section ground-paper" aria-labelledby="intro-title">
+      <div class="wrap">
+        <div class="intro__grid">
           <div>
-            <span class="eyebrow">Salesforce &amp; Agentforce</span>
-            <h2>One platform. Orchestrated by trusted agents.</h2>
-            <p>We design Agentforce as the connective intelligence across your Salesforce platform, with governance and the Einstein Trust Layer at the foundation. Service Cloud, Sales Cloud, Data Cloud, and Knowledge give agents the context they need to act with confidence.</p>
-            <ul class="focus-list">
-              <li>AI vision, prioritised use cases, and a roadmap aligned to business outcomes</li>
-              <li>Agentforce orchestrated across Service, Sales, Data, and Knowledge</li>
-              <li>Retrieval-grounded responses using Data Cloud and Salesforce Knowledge</li>
-              <li>Governance, the Einstein Trust Layer, and human-in-the-loop oversight by default</li>
-              <li>One lean, senior team accountable from vision through deployment and beyond</li>
-            </ul>
+            <p class="eyebrow">Who we are</p>
+            <h2 class="intro__statement title-two-tone" id="intro-title" data-reveal>A Salesforce and AI consultancy helping organisations move from AI ambition <span class="quiet">to meaningful, measurable business outcomes.</span></h2>
           </div>
-          <div class="panel agent-console" aria-hidden="true">
-            <div class="console-bar">
-              <div class="console-status">
-                <span class="console-pulse"></span>
-                <span class="console-title">Agentforce</span>
-                <span class="console-sub">Live session</span>
-              </div>
-              <div class="console-chips">
-                <span class="console-chip">Service Cloud</span>
-                <span class="console-chip console-chip--gold">EN &middot; AR</span>
-              </div>
-            </div>
-
-            <div class="console-conv">
-              <div class="console-msg console-msg--customer">
-                <div class="console-msg-avatar">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 22a8 8 0 0 1 16 0"/></svg>
-                </div>
-                <div class="console-msg-body">
-                  <span class="console-msg-meta">Customer</span>
-                  <p>Can I add a new user to my account before our renewal?</p>
-                </div>
-              </div>
-
-              <div class="console-msg console-msg--agent">
-                <div class="console-msg-avatar console-msg-avatar--brand">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8L12 2z"/></svg>
-                </div>
-                <div class="console-msg-body">
-                  <span class="console-msg-meta">Agentforce</span>
-                  <p>Of course. I've checked your plan and you have 2 seats available before renewal. I can add a new user now.</p>
-                  <div class="console-actions">
-                    <span class="console-action"><span class="action-dot"></span>Account looked up</span>
-                    <span class="console-action"><span class="action-dot"></span>Seat policy verified</span>
-                    <span class="console-action"><span class="action-dot"></span>Renewal date pulled</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="console-typing" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
-
-            <div class="console-metrics">
-              <div class="console-metric">
-                <strong>1.4s</strong>
-                <span>Avg response</span>
-              </div>
-              <div class="console-metric">
-                <strong>62%</strong>
-                <span>Deflection</span>
-              </div>
-              <div class="console-metric">
-                <strong>96%</strong>
-                <span>CSAT</span>
-              </div>
-            </div>
+          <div class="intro__side" data-reveal style="--i:1">
+            <p>We combine deep Salesforce and Agentforce expertise with a clear understanding of how your business creates value. The result is AI that is adopted responsibly, governed properly and connected to the way your people already work.</p>
+            <p><strong>Our focus is helping organisations across the UAE, Saudi Arabia and the wider GCC become agentic AI enterprises</strong>, where intelligent agents and people work together across connected data and processes.</p>
           </div>
+        </div>
+
+        <div class="practice" aria-label="Our practice">
+          <article class="pr-card pr-card--dark" style="--i:0">
+            <div class="viz"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-strategy"/></svg></div>
+            <div class="pr-card__body"><span class="num">01</span><h3>AI vision and strategy</h3><p>Identify where AI creates real value, prioritise the opportunities and build a roadmap your leadership can stand behind.</p></div>
+            <div class="pr-card__foot"><span class="pr-card__dot" aria-hidden="true"></span></div>
+          </article>
+          <article class="pr-card pr-card--navy" style="--i:1">
+            <div class="viz"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-data"/></svg></div>
+            <div class="pr-card__body"><span class="num">02</span><h3>Data and platform foundations</h3><p>Prepare Data 360 and your wider Salesforce ecosystem so agents act on accurate, connected information.</p></div>
+            <div class="pr-card__foot"><span class="pr-card__dot" aria-hidden="true"></span></div>
+          </article>
+          <article class="pr-card pr-card--light" style="--i:2">
+            <div class="viz viz--paper"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-governance"/></svg></div>
+            <div class="pr-card__body"><span class="num">03</span><h3>Responsible AI governance</h3><p>Guardrails, oversight and clear decision rights, designed in from the first workshop rather than added later.</p></div>
+            <div class="pr-card__foot"><span class="pr-card__dot" aria-hidden="true"></span></div>
+          </article>
+          <article class="pr-card pr-card--outline" style="--i:3">
+            <div class="viz viz--paper"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-service"/></svg></div>
+            <div class="pr-card__body"><span class="num">04</span><h3>Trusted Agentforce delivery</h3><p>Agents designed with your teams, integrated into Sales and Service, and measured once they are live.</p></div>
+            <div class="pr-card__foot"><span class="pr-card__dot" aria-hidden="true"></span></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Selected Experience -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Selected Experience</span>
-          <h2>Agentforce work behind the brand</h2>
-          <p>An early-stage firm built on senior practitioners. Recent engagements include the discovery and solution design for a multi-language Agentforce for Service rollout at a global data and analytics organisation.</p>
+    <!-- Services index -->
+    <section class="section ground-night" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="s-head">
+          <div>
+            <p class="eyebrow">What we do</p>
+            <h2 class="h2" id="services-title">Services across the full AI lifecycle</h2>
+          </div>
+          <p class="muted">From the first strategy workshop to the support that keeps your platform improving. Each service delivers value on its own and connects naturally with the others.</p>
         </div>
-        <div class="experience-card reveal">
-          <div class="experience-meta">
-            <span class="experience-tag">Agentforce for Service</span>
-            <h3>Global data and analytics organisation</h3>
-            <p class="experience-role">Discovery, requirements gathering, service process design, AI agent use case definition, solution architecture support, and operational workflow mapping.</p>
+        <ul class="svc-list">
+          <li class="svc-list__highlight" aria-hidden="true"></li>
+          <li class="svc-row">
+            <a href="services.html#strategy">
+              <span class="num">01</span>
+              <span class="svc-row__title">AI Strategy, Adoption and Cross-Cloud Expertise</span>
+              <span class="svc-row__value">Define the AI vision, assess readiness and build a practical roadmap with governance in place.</span>
+              <div class="viz svc-row__thumb"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-strategy"/></svg></div>
+              <svg class="svc-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="svc-row">
+            <a href="services.html#service">
+              <span class="num">02</span>
+              <span class="svc-row__title">Agentforce for Service</span>
+              <span class="svc-row__value">Intelligent service agents that resolve routine requests and hand complex cases to your people.</span>
+              <div class="viz svc-row__thumb"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-service"/></svg></div>
+              <svg class="svc-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="svc-row">
+            <a href="services.html#sales">
+              <span class="num">03</span>
+              <span class="svc-row__title">Agentforce for Sales</span>
+              <span class="svc-row__value">AI agents that qualify leads, support opportunities and give sellers more time with customers.</span>
+              <div class="viz svc-row__thumb"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-sales"/></svg></div>
+              <svg class="svc-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="svc-row">
+            <a href="services.html#automation">
+              <span class="num">04</span>
+              <span class="svc-row__title">Salesforce AI and Intelligent Automation</span>
+              <span class="svc-row__value">Salesforce AI and automation working together to streamline processes across clouds.</span>
+              <div class="viz svc-row__thumb"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-automation"/></svg></div>
+              <svg class="svc-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="svc-row">
+            <a href="services.html#slack">
+              <span class="num">05</span>
+              <span class="svc-row__title">Slack and Workflow Intelligence</span>
+              <span class="svc-row__value">People, information and approvals brought together in the flow of work.</span>
+              <div class="viz svc-row__thumb"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-collaboration"/></svg></div>
+              <svg class="svc-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="svc-row">
+            <a href="services.html#monitoring">
+              <span class="num">06</span>
+              <span class="svc-row__title">Post Go-Live Monitoring</span>
+              <span class="svc-row__value">Measure, review and refine your Agentforce agents once they are live.</span>
+              <div class="viz svc-row__thumb"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-monitoring"/></svg></div>
+              <svg class="svc-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="svc-row">
+            <a href="services.html#managed">
+              <span class="num">07</span>
+              <span class="svc-row__title">Managed Services</span>
+              <span class="svc-row__value">Ongoing administration, support and improvement for your Salesforce platform.</span>
+              <div class="viz svc-row__thumb"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-managed"/></svg></div>
+              <svg class="svc-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Connected platform -->
+    <section class="section ground-navy" aria-labelledby="platform-title">
+      <div class="wrap">
+        <div class="s-head">
+          <div>
+            <p class="eyebrow">Connected by design</p>
+            <h2 class="h2 title-two-tone" id="platform-title">People, data and workflows, <span class="quiet">working as one platform.</span></h2>
           </div>
-          <div class="experience-body">
-            <p>Partner contribution to the design of a Salesforce Agentforce chatbot deployed across four country websites (UK, Germany, Austria, Switzerland) and four languages. The engagement covered three integrated agent scenarios and the operational model behind them.</p>
-            <ul class="experience-list">
-              <li><strong>Discovery workshops.</strong> Facilitated cross-functional sessions to align CX, marketing, and CRM stakeholders on goals, success criteria, and target operating model.</li>
-              <li><strong>Requirements gathering.</strong> Captured business rules, escalation paths, agent guardrails, multi-language coverage, and GDPR-aware consent flows.</li>
-              <li><strong>Service process design.</strong> Mapped end-to-end customer journeys across knowledge deflection, case escalation, and lead generation, including human handover points.</li>
-              <li><strong>AI agent use case definition.</strong> Defined topics, intents, classification rules, and conversation flows for the agent's role within Service Cloud.</li>
-              <li><strong>Solution architecture support.</strong> Architected the Agentforce + Data Cloud + Knowledge stack using the Agentforce Data Library, with retrieval-augmented generation grounded in 150+ Knowledge articles.</li>
-              <li><strong>Operational workflow mapping.</strong> Designed case-creation flows, duplicate handling, assignment-rule integration, CSAT capture, and post-interaction logging into Service Cloud.</li>
-              <li><strong>Agent monitoring and operational insight.</strong> Implemented agent monitoring using Salesforce Agent Analytics out-of-the-box metrics, providing post go-live visibility into agent performance, deflection rates, escalation patterns, and operational health.</li>
-            </ul>
-            <p>Delivered as a partner contribution alongside the client's prime implementation team. Names and figures generalised for confidentiality.</p>
+          <p class="muted">Agentforce is only as useful as the context it can draw on. We design Sales Cloud, Service Cloud and Data 360 to work together, so agents act on the complete picture and hand over to people at the right moment.</p>
+        </div>
+        <div class="lanes">
+          <ul class="lanes__rows">
+            <li class="lane"><p class="lane__name">Service Cloud<small>Customer conversations, cases and knowledge</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:3.6s"></span></div></li>
+            <li class="lane"><p class="lane__name">Sales Cloud<small>Leads, opportunities and relationships</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:4.4s;--delay:.6s"></span></div></li>
+            <li class="lane"><p class="lane__name">Data 360<small>One trusted, unified view of every customer</small></p><div class="lane__track" aria-hidden="true"><span class="lane__runner" style="--pace:5.2s;--delay:1.2s"></span></div></li>
+          </ul>
+          <div class="lanes__hub">
+            <span class="num">Where it comes together</span>
+            <strong>Agentforce</strong>
+            <p>Agents that reason over your data, take action and escalate to people within the guardrails you set.</p>
           </div>
+        </div>
+        <div class="lanes__note">
+          <div data-reveal style="--i:0"><strong>Slack</strong><p>Agents, approvals and insights in the flow of work.</p></div>
+          <div data-reveal style="--i:1"><strong>Experience Cloud</strong><p>Self-service portals for customers and partners.</p></div>
+          <div data-reveal style="--i:2"><strong>Marketing Cloud</strong><p>Personalised journeys informed by unified data.</p></div>
+          <div data-reveal style="--i:3"><strong>Health Cloud</strong><p>Patient and member experiences in regulated settings.</p></div>
+        </div>
+        <p style="margin-top:40px"><a class="link" href="services.html#ecosystem">How the platform fits together <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- Method -->
+    <section class="section method ground-paper" aria-labelledby="method-title">
+      <div class="mt-stage">
+        <div class="wrap">
+          <div class="s-head">
+            <div>
+              <p class="eyebrow">How we work</p>
+              <h2 class="h2" id="method-title">From AI vision to measurable value</h2>
+            </div>
+            <p class="muted">Five stages and one accountable team. Each stage builds on the last, so nothing is designed in isolation.</p>
+          </div>
+        </div>
+        <div class="mt-rail">
+          <span class="mt-playhead" aria-hidden="true"></span>
+          <ol class="mt-track wrap">
+            <li class="mt-step">
+              <div class="viz viz--paper"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-strategy"/></svg></div>
+              <div class="mt-text">
+                <span class="mt-num">01</span>
+                <h3>Define the vision</h3>
+                <p>Discovery workshops, an AI readiness assessment and a prioritised portfolio of use cases with clear success measures.</p>
+              </div>
+            </li>
+            <li class="mt-step">
+              <div class="viz viz--paper"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-data"/></svg></div>
+              <div class="mt-text">
+                <span class="mt-num">02</span>
+                <h3>Prepare the foundations</h3>
+                <p>Assess your Salesforce ecosystem and data, then shape Data 360 and integrations so agents work from trusted context.</p>
+              </div>
+            </li>
+            <li class="mt-step">
+              <div class="viz viz--paper"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-governance"/></svg></div>
+              <div class="mt-text">
+                <span class="mt-num">03</span>
+                <h3>Govern by design</h3>
+                <p>Agree guardrails, human oversight and decision rights, using the Einstein Trust Layer alongside your own policies.</p>
+              </div>
+            </li>
+            <li class="mt-step">
+              <div class="viz viz--paper"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-service"/></svg></div>
+              <div class="mt-text">
+                <span class="mt-num">04</span>
+                <h3>Design and deliver</h3>
+                <p>Design agents with the people who will work alongside them, then implement them across Sales, Service and Slack.</p>
+              </div>
+            </li>
+            <li class="mt-step">
+              <div class="viz viz--paper"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false"><use href="assets/img/visuals.svg#v-monitoring"/></svg></div>
+              <div class="mt-text">
+                <span class="mt-num">05</span>
+                <h3>Measure and improve</h3>
+                <p>Track agent performance with Agent Analytics, review outcomes and refine agents as your business changes.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- Testimonials -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">What clients say</span>
-          <h2>Senior leaders, in their own words</h2>
+    <!-- Why Tazkia -->
+    <section class="section ground-night" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="s-head">
+          <div>
+            <p class="eyebrow">Why Tazkia Intelligence</p>
+            <h2 class="h2" id="why-title">A partner for the long term, not just the launch</h2>
+          </div>
+          <p class="muted">Strategy, governance and practical delivery from one team that stays accountable for the outcome.</p>
         </div>
-        <div class="testimonials reveal">
-          <figure class="testimonial">
-            <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
-            <blockquote>Agentforce and AI agents are a turning point for our Customer Success team. By taking on the repetitive workload, they free our people to focus on the complex, high-value cases that genuinely move the needle for our customers, and that is exactly the kind of productivity and outcome shift we have been working towards.</blockquote>
-            <figcaption>
-              <span class="testimonial-name">Ria</span>
-              <span class="testimonial-role">VP of Customer Success</span>
-            </figcaption>
+        <ul class="why">
+          <li data-reveal>
+            <span class="num">01</span>
+            <h3>Salesforce and Agentforce expertise</h3>
+            <p>Hands-on experience across Sales Cloud, Service Cloud, Data 360 and Agentforce, from architecture through to adoption.</p>
+            <span class="why__line" aria-hidden="true"></span>
+          </li>
+          <li data-reveal>
+            <span class="num">02</span>
+            <h3>A business-first approach to AI</h3>
+            <p>We start with the outcomes you need and then choose the technology. AI is the means, never the objective.</p>
+            <span class="why__line" aria-hidden="true"></span>
+          </li>
+          <li data-reveal>
+            <span class="num">03</span>
+            <h3>Responsible, trusted AI adoption</h3>
+            <p>Governance, transparency and human oversight are designed in from day one, so leaders and regulators can stand behind the work.</p>
+            <span class="why__line" aria-hidden="true"></span>
+          </li>
+          <li data-reveal>
+            <span class="num">04</span>
+            <h3>Human-centred technology</h3>
+            <p>Agents take on routine work so your people can focus on judgement, relationships and the cases that matter most.</p>
+            <span class="why__line" aria-hidden="true"></span>
+          </li>
+          <li data-reveal>
+            <span class="num">05</span>
+            <h3>Strategy and delivery together</h3>
+            <p>The people who shape the strategy stay involved in delivery, so nothing is lost between the plan and the build.</p>
+            <span class="why__line" aria-hidden="true"></span>
+          </li>
+          <li data-reveal>
+            <span class="num">06</span>
+            <h3>Long-term partnership</h3>
+            <p>After go-live we keep measuring, refining and supporting, so the value of your investment continues to grow.</p>
+            <span class="why__line" aria-hidden="true"></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Selected experience -->
+    <section class="section ground-navy" aria-labelledby="exp-title">
+      <div class="wrap feature">
+        <div class="feature__visual drift-host viz" style="border-radius:var(--r-3)">
+          <svg viewBox="0 0 480 320" aria-hidden="true" focusable="false" data-drift><use href="assets/img/visuals.svg#v-service"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">Selected experience</p>
+          <h2 id="exp-title">Agentforce for Service across four countries and four languages</h2>
+          <p class="lead">A multi-language Agentforce for Service programme for a global data and analytics organisation, from discovery through to post-go-live monitoring with Agent Analytics.</p>
+          <div class="stats">
+            <div class="stat"><span class="stat__value"><span data-count="4">4</span></span><span class="stat__label">Country websites</span></div>
+            <div class="stat"><span class="stat__value"><span data-count="4">4</span></span><span class="stat__label">Languages</span></div>
+            <div class="stat"><span class="stat__value"><span data-count="3">3</span></span><span class="stat__label">Integrated agent scenarios</span></div>
+            <div class="stat"><span class="stat__value"><span data-count="150">150</span><span class="unit">+</span></span><span class="stat__label">Knowledge articles grounding answers</span></div>
+          </div>
+          <p class="note">Practitioner experience from members of our team. The client is not named and the work is not presented as a Tazkia Intelligence client engagement.</p>
+          <p style="margin-top:28px"><a class="link" href="experience.html">Explore the full experience <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-paper" aria-labelledby="voices-title">
+      <div class="wrap">
+        <div class="s-head">
+          <div>
+            <p class="eyebrow">Client voices</p>
+            <h2 class="h2" id="voices-title">In their words</h2>
+          </div>
+          <p class="muted">What senior leaders say about putting AI agents to work alongside their teams.</p>
+        </div>
+        <div class="voices">
+          <figure class="quote quote--main" data-brake style="--i:0">
+            <svg class="quote__mark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M6 30V20c0-7 4-12 11-14l1 3c-4 2-6 5-6 9h5v12H6zm17 0V20c0-7 4-12 11-14l1 3c-4 2-6 5-6 9h5v12H23z"/></svg>
+            <blockquote>
+              <p>Agentforce and AI agents are a turning point for our Customer Success team. <span class="quiet">By taking on the repetitive workload, they free our people to focus on the complex, high-value cases that genuinely move the needle for our customers, and that is exactly the kind of productivity and outcome shift we have been working towards.</span></p>
+            </blockquote>
+            <figcaption><span class="quote__badge" aria-hidden="true">R</span><span><strong>Ria</strong><span>VP of Customer Success</span></span></figcaption>
           </figure>
-          <figure class="testimonial">
-            <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
-            <blockquote>A thoughtful, senior team that understood both the marketing reality and the Salesforce platform. Their work on conversational AI and adoption gave us confidence that intelligent agents would augment, not replace, what our people do best.</blockquote>
-            <figcaption>
-              <span class="testimonial-name">Julia</span>
-              <span class="testimonial-role">Chief Marketing Officer</span>
-            </figcaption>
+          <figure class="quote quote--side" data-brake style="--i:1">
+            <svg class="quote__mark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M6 30V20c0-7 4-12 11-14l1 3c-4 2-6 5-6 9h5v12H6zm17 0V20c0-7 4-12 11-14l1 3c-4 2-6 5-6 9h5v12H23z"/></svg>
+            <blockquote>
+              <p>A thoughtful, senior team that understood both the marketing reality and the Salesforce platform. Their work on conversational AI and adoption gave us confidence that intelligent agents would augment, not replace, what our people do best.</p>
+            </blockquote>
+            <figcaption><span class="quote__badge" aria-hidden="true">J</span><span><strong>Julia</strong><span>Chief Marketing Officer</span></span></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Final CTA -->
-    <section>
-      <div class="container">
-        <div class="cta-banner reveal">
-          <h2>Ready to become an agentic enterprise?</h2>
-          <p>We work with Gulf enterprises ready to move from AI ambition to trusted execution, side by side with their people. If that's you, let's talk.</p>
-          <a href="contact.html" class="btn btn-primary btn-arrow">Let's Talk</a>
+    <!-- Region -->
+    <section class="section ground-night" aria-labelledby="region-title">
+      <div class="wrap">
+        <div class="s-head">
+          <div>
+            <p class="eyebrow">Where we work</p>
+            <h2 class="h2" id="region-title">Across the Gulf</h2>
+          </div>
+          <p class="muted">Supporting organisations in financial services, professional services, technology, healthcare, retail and beyond.</p>
+        </div>
+        <ul class="region">
+          <li><span class="region__en">United Arab Emirates</span><span class="region__ar" lang="ar" dir="rtl">الإمارات العربية المتحدة</span></li>
+          <li><span class="region__en">Saudi Arabia</span><span class="region__ar" lang="ar" dir="rtl">المملكة العربية السعودية</span></li>
+          <li><span class="region__en">Wider GCC</span><span class="region__ar" lang="ar" dir="rtl">دول مجلس التعاون الخليجي</span></li>
+        </ul>
+        <p style="margin-top:36px"><a class="link" href="about.html#region">Our regional focus and sectors <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </section>
+
+    <section class="cta ground-night" aria-labelledby="cta-title">
+      <div class="wrap">
+        <p class="eyebrow">Start a conversation</p>
+        <h2 class="cta__title" id="cta-title"><span class="w" style="--i:0">Let's</span> <span class="w" style="--i:1">Talk</span></h2>
+        <div class="cta__band" aria-hidden="true"></div>
+        <div class="cta__row">
+          <p class="lead">Whether you are defining your AI vision, preparing your data or ready to put agents to work, we would be glad to hear where you are today.</p>
+          <a class="btn" href="contact.html"><span class="btn__dot" aria-hidden="true"></span>Let's Talk <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- Footer -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand brand-footer">
-            <img src="assets/img/logo.png" alt="Tazkia Intelligence" class="brand-logo brand-logo-footer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid';this.nextElementSibling.nextElementSibling.style.display='inline-flex';" />
-            <span class="brand-mark" aria-hidden="true" style="display:none;">T</span>
-            <span class="brand-name" style="display:none;">Tazkia<span>Intelligence</span></span>
-          </a>
-          <p style="margin-top:14px;">An AI-native partner helping Gulf enterprises define their AI vision, establish governance, and deploy trusted Agentforce solutions.</p>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <picture><source srcset="assets/img/brand/logo-stacked.webp" type="image/webp" /><img src="assets/img/brand/logo-stacked.png" alt="Tazkia Intelligence" width="220" height="116" loading="lazy" /></picture>
+          <p>A Salesforce and AI consultancy helping organisations across the Gulf become agentic AI enterprises.</p>
         </div>
         <div>
-          <h5>Company</h5>
+          <h2>Explore</h2>
           <ul>
-            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
+            <li><a href="experience.html">Experience</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h5>Capabilities</h5>
+          <h2>Capabilities</h2>
           <ul>
-            <li><a href="services.html">Agentforce for Service</a></li>
-            <li><a href="services.html">Agentforce for Sales</a></li>
-            <li><a href="services.html">AI Strategy &amp; Readiness</a></li>
-            <li><a href="services.html">Slack &amp; Workflow Integration</a></li>
-            <li><a href="services.html">Reporting &amp; Monitoring</a></li>
+            <li><a href="services.html#strategy">AI Strategy, Adoption and Cross-Cloud Expertise</a></li>
+            <li><a href="services.html#service">Agentforce for Service</a></li>
+            <li><a href="services.html#sales">Agentforce for Sales</a></li>
+            <li><a href="services.html#automation">Salesforce AI and Intelligent Automation</a></li>
+            <li><a href="services.html#slack">Slack and Workflow Intelligence</a></li>
+            <li><a href="services.html#monitoring">Post Go-Live Monitoring</a></li>
+            <li><a href="services.html#managed">Managed Services</a></li>
           </ul>
         </div>
         <div>
-          <h5>Contact</h5>
+          <h2>Contact</h2>
           <ul>
             <li><a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a></li>
-            <li><span class="muted">UAE &middot; Saudi Arabia &middot; GCC</span></li>
+            <li><a href="contact.html">Let's Talk</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> Tazkia Intelligence. All rights reserved.</span>
+      <p class="footer__word" aria-hidden="true">Tazkia <span>Intelligence</span></p>
+      <div class="footer__legal">
+        <p>&copy; <span id="year">2026</span> Tazkia Intelligence. All rights reserved.</p>
+        <p>Salesforce, Agentforce, Slack and related marks are trademarks of Salesforce, Inc.</p>
       </div>
     </div>
   </footer>

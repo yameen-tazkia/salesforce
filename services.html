@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VBP9VLNKF"></script>
@@ -10,277 +10,437 @@
     gtag('config', 'G-8VBP9VLNKF');
   </script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services - Tazkia Intelligence</title>
-  <meta name="description" content="Services from Tazkia Intelligence, helping Gulf enterprises define their AI vision, establish governance, and deploy trusted Agentforce solutions across Service, Sales, and the wider Salesforce platform." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services | Tazkia Intelligence</title>
+  <meta name="description" content="Salesforce and Agentforce services from Tazkia Intelligence: AI strategy, Agentforce for Service and Sales, intelligent automation, Slack, post go-live monitoring and managed services." />
+  <meta name="theme-color" content="#060a1f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tazkia Intelligence" />
+  <meta property="og:title" content="Services | Tazkia Intelligence" />
+  <meta property="og:description" content="Salesforce and Agentforce services from Tazkia Intelligence: AI strategy, Agentforce for Service and Sales, intelligent automation, Slack, post go-live monitoring and managed services." />
+  <meta name="twitter:card" content="summary" />
+  <!-- Motion gate (Motion Design Studio convention): scroll-driven animation runs only with
+       browser support and no reduced-motion preference; otherwise every section is static. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        d.classList.add('js-motion');
+        if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) d.setAttribute('data-live', '');
+      }
+      setTimeout(function () { if (!window.__tazkiaReady) { d.classList.remove('js-motion'); d.removeAttribute('data-live'); } }, 3000);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preload" href="assets/img/visuals.svg" as="image" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
 </head>
-<body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="Tazkia Intelligence - Home">
-        <img src="assets/img/logo.png" alt="Tazkia Intelligence" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid';this.nextElementSibling.nextElementSibling.style.display='inline-flex';" />
-        <span class="brand-mark" aria-hidden="true" style="display:none;">T</span>
-        <span class="brand-name" style="display:none;">Tazkia<span>Intelligence</span></span>
+<body data-page="services.html">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="site-nav">
+    <div class="wrap nav__bar">
+      <a class="nav__logo" href="index.html" aria-label="Tazkia Intelligence, home">
+        <picture><source srcset="assets/img/brand/logo-horizontal.webp" type="image/webp" /><img src="assets/img/brand/logo-horizontal.png" alt="Tazkia Intelligence" width="254" height="46" /></picture>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="services.html">Services</a></li>
-          <li><a href="about.html">About Us</a></li>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html" aria-current="page">Services</a></li>
+          <li><a href="experience.html">Experience</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <a href="contact.html" class="btn btn-primary nav-cta">Let's Talk</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      <a class="btn nav__cta" href="contact.html"><span class="btn__dot" aria-hidden="true"></span>Let's Talk</a>
+      <button class="btn btn--ghost nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="btn__dot" aria-hidden="true"></span>Menu</button>
     </div>
   </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">Services</span>
-        <h1>Agentforce-led delivery, end-to-end on <span class="gradient-text">Salesforce</span></h1>
-        <p>A focused portfolio for Gulf enterprises ready to move from AI vision to trusted execution. Strongest emphasis on Service Cloud, Sales Cloud, and Data Cloud, with broader ecosystem expertise across Experience Cloud, Marketing Cloud, Health Cloud, Slack, Tableau, Tableau Next, and Agent Analytics.</p>
+  <div class="nav__overlay" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="nav__overlay-top">
+      <a class="nav__logo" href="index.html" aria-label="Tazkia Intelligence, home">
+        <picture><source srcset="assets/img/brand/logo-horizontal.webp" type="image/webp" /><img src="assets/img/brand/logo-horizontal.png" alt="Tazkia Intelligence" width="254" height="46" /></picture>
+      </a>
+      <button class="btn btn--ghost nav__close" type="button"><span class="btn__dot" aria-hidden="true"></span>Close</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="index.html" style="--i:0"><span>01</span>Home</a>
+      <a href="about.html" style="--i:1"><span>02</span>About</a>
+      <a href="services.html" style="--i:2" aria-current="page"><span>03</span>Services</a>
+      <a href="experience.html" style="--i:3"><span>04</span>Experience</a>
+      <a href="contact.html" style="--i:4"><span>05</span>Contact</a>
+    </nav>
+    <div class="nav__overlay-foot">
+      <p>Start a conversation: <a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a></p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero ground-night" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow">Services</p>
+        <h1 class="title-two-tone" id="page-title">Seven services, <span class="quiet">one route to the agentic AI enterprise.</span></h1>
+        <p class="lead">Strategy, governance, delivery and support for Salesforce and Agentforce, designed to work on their own and even better together.</p>
+        <ul class="page-index" aria-label="Services on this page">
+          <li><a href="#strategy"><span>01</span>AI Strategy, Adoption and Cross-Cloud Expertise</a></li>
+          <li><a href="#service"><span>02</span>Agentforce for Service</a></li>
+          <li><a href="#sales"><span>03</span>Agentforce for Sales</a></li>
+          <li><a href="#automation"><span>04</span>Salesforce AI and Intelligent Automation</a></li>
+          <li><a href="#slack"><span>05</span>Slack and Workflow Intelligence</a></li>
+          <li><a href="#monitoring"><span>06</span>Post Go-Live Monitoring</a></li>
+          <li><a href="#managed"><span>07</span>Managed Services</a></li>
+          <li><a href="#ecosystem"><span>+</span>Salesforce ecosystem</a></li>
+        </ul>
       </div>
+      <span class="page-hero__rule" aria-hidden="true"></span>
     </section>
 
-    <section style="padding-top: 0;">
-      <div class="container">
-
-        <!-- Service 1: Agentforce for Service -->
-        <article class="service-block reveal">
-          <div class="meta">
-            <span class="num">01 / Service</span>
-            <h3>Agentforce for Service</h3>
-            <p>Autonomous service agents that hold natural conversations with your customers, resolve routine queries instantly, and create well-formed cases when human follow-up is required.</p>
-          </div>
-          <div>
-            <ul>
-              <li>Knowledge deflection grounded in Salesforce Knowledge via the Agentforce Data Library and Data Cloud retrieval</li>
-              <li>Multi-language conversations with detected language routing and translated responses</li>
-              <li>Intelligent case escalation with structured field capture, contact matching, and dedup</li>
-              <li>Custom logging, AI-originated flagging, and CSAT capture at the end of each interaction</li>
-              <li>Agent guardrails, GDPR-conscious consent flows, and human-in-the-loop escalation paths</li>
-            </ul>
-            <div class="benefits">
-              <h4>Enterprise productivity through Agentforce</h4>
-              <ul class="benefits-list">
-                <li><strong>Higher first-contact resolution.</strong> Routine queries handled by the agent, freeing service teams for complex, high-value work.</li>
-                <li><strong>Faster response, lower cost-to-serve.</strong> Sub-two-second replies at any hour, in any supported language.</li>
-                <li><strong>Better case quality.</strong> Structured intake means cases arrive with the right fields, the right context, and the right routing.</li>
-                <li><strong>Compounding knowledge.</strong> Conversations become signal, surfacing gaps in your knowledge base over time.</li>
+    <section class="ground-night" aria-label="Service details">
+      <div class="wrap">
+        <article class="svc" id="strategy" aria-labelledby="strategy-title">
+          <div class="svc__grid">
+            <div class="svc__meta">
+              <span class="num">01 / 07</span>
+              <h2 id="strategy-title">AI Strategy, Adoption and Cross-Cloud Expertise</h2>
+              <p class="lead">Define the right AI vision and the governance to support it, then turn both into a practical roadmap across your Salesforce ecosystem.</p>
+              <p class="muted">Successful AI adoption starts with clarity: where AI creates value, what your data and platform need, and how decisions about AI will be governed. We help leadership teams answer those questions before anything is built, so investment goes where it will make a difference.</p>
+              <p><a class="link" href="contact.html?interest=strategy">Discuss this service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </div>
+            <div>
+              <div class="viz drift-host svc__visual"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false" data-drift><use href="assets/img/visuals.svg#v-strategy"/></svg></div>
+              <p class="svc__label">Capabilities</p>
+              <ul class="caps">
+                <li>AI opportunity identification and discovery workshops</li>
+                <li>AI readiness assessments</li>
+                <li>Agentforce strategy and roadmap development</li>
+                <li>Salesforce ecosystem assessment</li>
+                <li>Cross-cloud strategy and solution design</li>
+                <li>Data readiness and AI foundations</li>
+                <li>Responsible AI governance and oversight</li>
+                <li>AI adoption planning</li>
+              </ul>
+              <p class="svc__label">What it means for your business</p>
+              <ul class="benefits">
+                <li><strong>Investment where it counts</strong><span>Use cases prioritised by business value and feasibility, not novelty.</span></li>
+                <li><strong>Confidence to proceed</strong><span>Governance, oversight and decision rights agreed before agents reach customers.</span></li>
+                <li><strong>A connected platform</strong><span>Cross-cloud design that avoids isolated pilots and duplicated effort.</span></li>
               </ul>
             </div>
           </div>
         </article>
-
-        <!-- Service 2: Agentforce for Sales -->
-        <article class="service-block reveal">
-          <div class="meta">
-            <span class="num">02 / Sales</span>
-            <h3>Agentforce for Sales</h3>
-            <p>AI sales assistants that qualify inbound interest, surface next-best actions, and handle the admin so your sellers spend more time on the conversations that drive revenue.</p>
-          </div>
-          <div>
-            <ul>
-              <li>Commercial intent detection from web and conversational channels</li>
-              <li>Consented lead capture into Sales Cloud with intelligent dedup against Leads, Contacts, and Accounts</li>
-              <li>Account-aware prompts, summaries, and next-best-action recommendations for sellers</li>
-              <li>Email and meeting drafting, follow-up automation, and CRM hygiene</li>
-              <li>Pipeline hygiene, stage validation, and forecast quality automations</li>
-              <li>Routing into existing assignment rules and revenue operations workflows</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Service 3: AI Customer Engagement, Slack & Marketing -->
-        <article class="service-block reveal">
-          <div class="meta">
-            <span class="num">03 / Engagement</span>
-            <h3>AI Customer Engagement, Slack &amp; Marketing</h3>
-            <p>Always-on, multilingual engagement that spans web, messaging, Slack, and Marketing Cloud, putting AI productivity in the flow of work for service, sales, and marketing teams alike.</p>
-          </div>
-          <div>
-            <ul>
-              <li>Messaging for Web embedded on your existing sites with site context passed in</li>
-              <li>Retrieval-augmented responses powered by Data Cloud and Salesforce Knowledge</li>
-              <li>Slack integration: Agentforce agents in channels and DMs, AI-assisted productivity, and account/deal swarming</li>
-              <li>Marketing operations support across Marketing Cloud and Account Engagement: journey enablement, AI-drafted copy, and conversational lead capture</li>
-              <li>Cross-functional enablement across service, sales, and marketing through shared agent topics and shared context</li>
-              <li>Brand-safe agent personas, tone, and guardrails defined per market and per audience</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Service 4: Intelligent Case Management -->
-        <article class="service-block reveal">
-          <div class="meta">
-            <span class="num">04 / Case Management</span>
-            <h3>Intelligent Case Management</h3>
-            <p>Smarter case operations end-to-end: AI-assisted classification, routing, enrichment, and resolution, plugged into your existing Service Cloud automations.</p>
-          </div>
-          <div>
-            <ul>
-              <li>AI classification of intent, sub-classification, country, and product on creation</li>
-              <li>Account, contact, and open-case lookup with duplicate handling logic</li>
-              <li>Escalation reason classification and AI-originated flagging</li>
-              <li>Assignment rules, validation rules, and Flow integration without ripping out what works</li>
-              <li>KPI instrumentation: deflection, FCR, CSAT, time-to-assign, duplicate rate</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Service 5: Security, Trust & AI Governance -->
-        <article class="service-block reveal">
-          <div class="meta">
-            <span class="num">05 / Security &amp; Governance</span>
-            <h3>Security, Trust &amp; AI Governance</h3>
-            <p>Responsible AI by design. We help enterprises adopt Agentforce with the guardrails, governance, and assurance their leadership teams, regulators, and customers expect.</p>
-          </div>
-          <div>
-            <ul>
-              <li>Built on the Salesforce Einstein Trust Layer, Salesforce's trusted AI framework providing data masking, zero-data-retention, toxicity detection, and audit trails</li>
-              <li>Agent guardrails: scope, permitted topics, escalation rules, and refusal patterns</li>
-              <li>Enterprise AI governance model: AI Council, decision rights, model approvals, and acceptable-use policies</li>
-              <li>Secure AI implementation: permission sets, sharing, profile design, and least-privilege access for agents</li>
-              <li>Data protection, GDPR-aware consent flows, and PII handling across conversations and Cases</li>
-              <li>Continuous monitoring, drift detection, red-team exercises, and compliance reporting</li>
-            </ul>
-            <div class="benefits">
-              <h4>Trusted AI, the way enterprises need it</h4>
-              <ul class="benefits-list">
-                <li><strong>Trusted AI by default.</strong> Every agent interaction sits behind Salesforce's Einstein Trust Layer, masked, audited, and bounded by enterprise policy.</li>
-                <li><strong>Responsible adoption.</strong> Governance, ethics, and oversight built in from day one, not retrofitted.</li>
-                <li><strong>Regulator-ready.</strong> Audit trails, evidence, and controls that stand up to scrutiny.</li>
-                <li><strong>Confidence at scale.</strong> Leadership can sponsor AI knowing the right boundaries are in place.</li>
+        <article class="svc" id="service" aria-labelledby="service-title">
+          <div class="svc__grid">
+            <div class="svc__meta">
+              <span class="num">02 / 07</span>
+              <h2 id="service-title">Agentforce for Service</h2>
+              <p class="lead">Intelligent service agents that improve customer experiences and help your service teams work more efficiently.</p>
+              <p class="muted">We design and implement Agentforce Service Agents that answer routine questions from trusted knowledge, handle cases intelligently and pass complex conversations to the right person with full context.</p>
+              <p><a class="link" href="contact.html?interest=service">Discuss Agentforce for Service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </div>
+            <div>
+              <div class="viz drift-host svc__visual"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false" data-drift><use href="assets/img/visuals.svg#v-service"/></svg></div>
+              <p class="svc__label">Capabilities</p>
+              <ul class="caps">
+                <li>Customer service automation</li>
+                <li>Intelligent case handling and routing</li>
+                <li>Knowledge-based assistance</li>
+                <li>Customer self-service</li>
+                <li>Agentforce Service Agent implementation</li>
+                <li>Service process optimisation</li>
+                <li>Human-agent collaboration</li>
+              </ul>
+              <p class="svc__label">What it means for your business</p>
+              <ul class="benefits">
+                <li><strong>Faster resolution</strong><span>Routine requests resolved at any hour, without waiting for an available adviser.</span></li>
+                <li><strong>Better use of expert time</strong><span>Service teams focus on complex, sensitive and high-value cases.</span></li>
+                <li><strong>Consistent quality</strong><span>Answers grounded in approved knowledge, with clear escalation paths.</span></li>
               </ul>
             </div>
           </div>
         </article>
-
-        <!-- Service 6: Monitoring, Reporting & Post-Go-Live Support -->
-        <article class="service-block reveal">
-          <div class="meta">
-            <span class="num">06 / Monitor &amp; Improve</span>
-            <h3>Monitoring, Reporting &amp; Post-Go-Live Support</h3>
-            <p>Go-live is the beginning. We help enterprises measure, refine, and continuously improve Agentforce in production, so the value compounds quarter on quarter.</p>
-          </div>
-          <div>
-            <ul>
-              <li>Agent performance tracking: deflection rate, first-contact resolution, CSAT, response speed, and intent accuracy</li>
-              <li><strong>Agent Analytics</strong>: Salesforce's purpose-built tool for comprehensive AI agent session analysis. Built on the unified Session Tracing Data Model (STDM), it captures every turn and event across all agent sessions, so we can query logged events to surface insights and optimise agent performance. A meaningful architectural step up on the legacy data foundation; we recommend existing users plan the upgrade to gather sufficient data for future insights and queries</li>
-              <li><strong>Tableau Next</strong>: Salesforce's flagship agentic analytics platform, bringing data into the flow of work with natural-language querying and AI-driven insights through Agentforce, so users can interact with data and trigger workflows without switching between apps</li>
-              <li>Operational reporting and dashboards across Service Cloud, Tableau, and Agent Analytics</li>
-              <li>User adoption monitoring across service, sales, and marketing teams</li>
-              <li>AI refinement loops: prompt tuning, topic re-scoping, and Knowledge gap remediation</li>
-              <li>Production hardening, observability, SLOs, and incident response patterns</li>
-              <li>Quarterly value-realisation reviews aligned to the business case</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Service 7: AI Strategy, Adoption & Cross-Cloud -->
-        <article class="service-block reveal">
-          <div class="meta">
-            <span class="num">07 / Strategy</span>
-            <h3>AI Strategy, Adoption &amp; Cross-Cloud Expertise</h3>
-            <p>A structured route from AI vision to operating capability. Define the strategy, prepare the data foundation, prioritise use cases, and align the broader Salesforce ecosystem to business outcomes.</p>
-          </div>
-          <div>
-            <ul>
-              <li>Salesforce and Agentforce readiness assessment with prioritised use-case portfolio</li>
-              <li>Phased roadmap with success criteria, KPIs, and investment view</li>
-              <li>Role-based AI literacy and change-management curricula</li>
-              <li>Adoption analytics and value-realisation tracking aligned to leadership reporting</li>
-              <li>Cross-cloud expertise where it adds value: <strong>Experience Cloud</strong> portals and self-service, <strong>Marketing Cloud</strong> journeys, <strong>Health Cloud</strong> for regulated patient workflows, <strong>Slack</strong> collaboration, and <strong>Tableau</strong>, <strong>Tableau Next</strong>, and <strong>Agent Analytics</strong> for agentic analytics and agent performance insight at scale</li>
-            </ul>
+        <article class="svc" id="sales" aria-labelledby="sales-title">
+          <div class="svc__grid">
+            <div class="svc__meta">
+              <span class="num">03 / 07</span>
+              <h2 id="sales-title">Agentforce for Sales</h2>
+              <p class="lead">AI agents that help sales teams engage the right customers and spend more of their time selling.</p>
+              <p class="muted">From qualifying inbound interest to preparing for the next customer conversation, we design sales agents that work inside Sales Cloud and support the way your teams already sell.</p>
+              <p><a class="link" href="contact.html?interest=sales">Discuss Agentforce for Sales <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </div>
+            <div>
+              <div class="viz drift-host svc__visual"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false" data-drift><use href="assets/img/visuals.svg#v-sales"/></svg></div>
+              <p class="svc__label">Capabilities</p>
+              <ul class="caps">
+                <li>Sales agent use cases</li>
+                <li>Lead qualification and engagement</li>
+                <li>Sales process automation</li>
+                <li>Opportunity support</li>
+                <li>Intelligent sales assistance</li>
+                <li>Salesforce Sales Cloud integration</li>
+              </ul>
+              <p class="svc__label">What it means for your business</p>
+              <ul class="benefits">
+                <li><strong>More time with customers</strong><span>Less administration for sellers, more time for the conversations that drive revenue.</span></li>
+                <li><strong>Consistent qualification</strong><span>Every lead assessed and followed up against the same agreed criteria.</span></li>
+                <li><strong>Better-informed sellers</strong><span>Account context and suggested next steps at the moment they are needed.</span></li>
+              </ul>
+            </div>
           </div>
         </article>
-
-        <!-- Platform Coverage callout -->
-        <article class="platform-coverage reveal">
-          <div>
-            <span class="eyebrow">Platform coverage</span>
-            <h3>Where we work on the Salesforce platform</h3>
-            <p>Strongest emphasis on <strong>Sales Cloud</strong>, <strong>Service Cloud</strong>, and <strong>Data Cloud</strong>. Broader enterprise ecosystem expertise where it strengthens the agent and the business case.</p>
+        <article class="svc" id="automation" aria-labelledby="automation-title">
+          <div class="svc__grid">
+            <div class="svc__meta">
+              <span class="num">04 / 07</span>
+              <h2 id="automation-title">Salesforce AI and Intelligent Automation</h2>
+              <p class="lead">Connect Salesforce capabilities with intelligent automation to streamline business processes and improve operational efficiency.</p>
+              <p class="muted">We look at how work actually moves through your organisation, then combine Flow, Salesforce AI capabilities and integration to remove friction across sales, service and back-office processes.</p>
+              <p><a class="link" href="contact.html?interest=automation">Discuss this service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </div>
+            <div>
+              <div class="viz drift-host svc__visual"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false" data-drift><use href="assets/img/visuals.svg#v-automation"/></svg></div>
+              <p class="svc__label">Capabilities</p>
+              <ul class="caps">
+                <li>Salesforce automation and optimisation</li>
+                <li>AI-powered workflows</li>
+                <li>Cross-cloud process automation</li>
+                <li>Intelligent business processes</li>
+                <li>Salesforce AI capabilities</li>
+                <li>Integration and workflow design</li>
+              </ul>
+              <p class="svc__label">What it means for your business</p>
+              <ul class="benefits">
+                <li><strong>Less manual effort</strong><span>Repetitive steps automated, with people involved wherever judgement is needed.</span></li>
+                <li><strong>Processes that connect</strong><span>Automation that spans clouds and systems instead of stopping at each boundary.</span></li>
+                <li><strong>Room to grow</strong><span>Well-designed workflows that are easier to maintain, extend and govern.</span></li>
+              </ul>
+            </div>
           </div>
-          <div class="cloud-chip-grid">
-            <span class="cloud-chip cloud-chip--lead">Service Cloud</span>
-            <span class="cloud-chip cloud-chip--lead">Sales Cloud</span>
-            <span class="cloud-chip cloud-chip--lead">Data Cloud</span>
-            <span class="cloud-chip">Agentforce</span>
-            <span class="cloud-chip">Einstein Trust Layer</span>
-            <span class="cloud-chip">Experience Cloud</span>
-            <span class="cloud-chip">Marketing Cloud</span>
-            <span class="cloud-chip">Health Cloud</span>
-            <span class="cloud-chip">Slack</span>
-            <span class="cloud-chip">Tableau</span>
-            <span class="cloud-chip">Tableau Next</span>
-            <span class="cloud-chip">Agent Analytics</span>
-            <span class="cloud-chip">Knowledge</span>
+        </article>
+        <article class="svc" id="slack" aria-labelledby="slack-title">
+          <div class="svc__grid">
+            <div class="svc__meta">
+              <span class="num">05 / 07</span>
+              <h2 id="slack-title">Slack and Workflow Intelligence</h2>
+              <p class="lead">Help your organisation connect teams, information and workflows through Slack and Salesforce.</p>
+              <p class="muted">We bring Salesforce data, approvals and AI assistance into Slack, so Sales, Service and Marketing teams can act on what matters without switching between systems.</p>
+              <p><a class="link" href="contact.html?interest=slack">Discuss Slack and Workflow Intelligence <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </div>
+            <div>
+              <div class="viz drift-host svc__visual"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false" data-drift><use href="assets/img/visuals.svg#v-collaboration"/></svg></div>
+              <p class="svc__label">Capabilities</p>
+              <ul class="caps">
+                <li>Slack and Salesforce integration</li>
+                <li>Workflow automation</li>
+                <li>Intelligent notifications and collaboration</li>
+                <li>Cross-functional workflows</li>
+                <li>AI-powered employee productivity</li>
+                <li>Support for Sales, Service and Marketing teams</li>
+              </ul>
+              <p class="svc__label">What it means for your business</p>
+              <ul class="benefits">
+                <li><strong>Decisions in the flow of work</strong><span>Approvals and updates where teams already collaborate.</span></li>
+                <li><strong>Shared context</strong><span>The right customer information in front of everyone working on it.</span></li>
+                <li><strong>More productive teams</strong><span>AI assistance for summaries, follow-ups and everyday tasks.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="svc" id="monitoring" aria-labelledby="monitoring-title">
+          <div class="svc__grid">
+            <div class="svc__meta">
+              <span class="num">06 / 07</span>
+              <h2 id="monitoring-title">Post Go-Live Monitoring</h2>
+              <p class="lead">Understand, monitor and continuously improve your Agentforce deployments after launch.</p>
+              <p class="muted">Go-live is where the real learning starts. Using Agent Analytics and its out-of-the-box metrics, we review how agents are used, how they perform and where conversations fall short, then refine them so they keep delivering meaningful business outcomes.</p>
+              <p><a class="link" href="contact.html?interest=monitoring">Discuss Post Go-Live Monitoring <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </div>
+            <div>
+              <div class="viz drift-host svc__visual"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false" data-drift><use href="assets/img/visuals.svg#v-monitoring"/></svg></div>
+              <p class="svc__label">Capabilities</p>
+              <ul class="caps">
+                <li>Agent Analytics monitoring</li>
+                <li>Agent performance monitoring</li>
+                <li>Conversation and interaction analysis</li>
+                <li>Monitoring of agent usage and performance metrics</li>
+                <li>Identification of improvement opportunities</li>
+                <li>Agent refinement and optimisation</li>
+                <li>Reporting and performance insights</li>
+                <li>Ongoing review of AI agent effectiveness</li>
+              </ul>
+              <p class="svc__label">What it means for your business</p>
+              <ul class="benefits">
+                <li><strong>Evidence, not assumptions</strong><span>Clear reporting on how agents perform against the goals you agreed.</span></li>
+                <li><strong>Continuous improvement</strong><span>Gaps identified and addressed through a regular refinement cycle.</span></li>
+                <li><strong>Lasting value</strong><span>Agents that stay aligned with your customers and your business as both change.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="svc" id="managed" aria-labelledby="managed-title">
+          <div class="svc__grid">
+            <div class="svc__meta">
+              <span class="num">07 / 07</span>
+              <h2 id="managed-title">Managed Services</h2>
+              <p class="lead">An ongoing partnership that helps you maximise the value of your Salesforce investment long after implementation.</p>
+              <p class="muted">We look after the day-to-day running and continuous improvement of your Salesforce platform, from administration and user access to change requests, releases and technical guidance.</p>
+              <p><a class="link" href="contact.html?interest=managed">Discuss Managed Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </div>
+            <div>
+              <div class="viz drift-host svc__visual"><svg viewBox="0 0 480 320" aria-hidden="true" focusable="false" data-drift><use href="assets/img/visuals.svg#v-managed"/></svg></div>
+              <p class="svc__label">Capabilities</p>
+              <ul class="caps">
+                <li>Salesforce platform administration and support</li>
+                <li>Business-as-usual support</li>
+                <li>User management and access control</li>
+                <li>Salesforce configuration and enhancements</li>
+                <li>Change requests and continuous improvements</li>
+                <li>Release management</li>
+                <li>Platform maintenance and governance</li>
+                <li>Cross-cloud Salesforce administration</li>
+                <li>Technical advisory and ongoing platform guidance</li>
+              </ul>
+              <p class="svc__label">What it means for your business</p>
+              <ul class="benefits">
+                <li><strong>Reliable day-to-day support</strong><span>A responsive team for business-as-usual requests and issues.</span></li>
+                <li><strong>A platform that keeps improving</strong><span>Enhancements delivered through a steady, governed release rhythm.</span></li>
+                <li><strong>Trusted guidance</strong><span>Technical advice as your priorities and the Salesforce platform evolve.</span></li>
+              </ul>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section>
-      <div class="container">
-        <div class="cta-banner reveal">
-          <h2>Where will Agentforce work first?</h2>
-          <p>Most engagements begin with a short discovery call and a focused readiness workshop. We tailor the path, and the first agentic use case, from there.</p>
-          <a href="contact.html" class="btn btn-primary btn-arrow">Let's Talk</a>
+    <section class="section ground-navy" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="s-head">
+          <div>
+            <p class="eyebrow">After go-live</p>
+            <h2 class="h2" id="compare-title">Two services, two different jobs</h2>
+          </div>
+          <p class="muted">Post Go-Live Monitoring and Managed Services work well together, but they answer different questions and are delivered separately.</p>
+        </div>
+        <div class="compare">
+          <div class="compare__col" data-reveal>
+            <span class="num">06</span>
+            <h3>Post Go-Live Monitoring</h3>
+            <dl>
+              <div><dt>Focus</dt><dd><strong>Your Agentforce agents</strong></dd></div>
+              <div><dt>The question it answers</dt><dd>Are our agents performing as intended, and how do we make them better?</dd></div>
+              <div><dt>Typical work</dt><dd>Agent Analytics reviews, performance and usage monitoring, conversation analysis, agent refinement and reporting.</dd></div>
+              <div><dt>Best suited to</dt><dd>Organisations with Agentforce agents in production.</dd></div>
+            </dl>
+            <p><a class="link" href="#monitoring">About Post Go-Live Monitoring <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          </div>
+          <div class="compare__col" data-reveal style="--i:1">
+            <span class="num">07</span>
+            <h3>Managed Services</h3>
+            <dl>
+              <div><dt>Focus</dt><dd><strong>Your Salesforce platform</strong></dd></div>
+              <div><dt>The question it answers</dt><dd>Is our Salesforce platform well run, well supported and improving?</dd></div>
+              <div><dt>Typical work</dt><dd>Administration, user and access management, configuration, change requests, release management and technical advice.</dd></div>
+              <div><dt>Best suited to</dt><dd>Organisations that want dependable, ongoing platform support.</dd></div>
+            </dl>
+            <p><a class="link" href="#managed">About Managed Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-paper" id="ecosystem" aria-labelledby="eco-title">
+      <div class="wrap eco">
+        <div class="eco__intro">
+          <p class="eyebrow">Salesforce ecosystem</p>
+          <h2 class="h2" id="eco-title">How the platform works together</h2>
+          <p class="lead">Each Salesforce cloud is valuable on its own. The real gains come when they share data and context, so agents and people can act on the full picture.</p>
+          <p class="muted">We work across the ecosystem, with particular depth in Sales Cloud, Service Cloud and Data 360: the combination that underpins most successful Agentforce programmes.</p>
+        </div>
+        <div class="eco__stack">
+          <div class="layer layer--agent" style="--i:0">
+            <span class="layer__tag">Act</span>
+            <h3>Agentforce</h3>
+            <p>AI agents that reason over your data, take action across sales and service, and escalate to people within the guardrails you define.</p>
+          </div>
+          <div class="layer layer--core" style="--i:1">
+            <div><span class="layer__tag">Engage</span><h3>Sales Cloud <span class="prominent">Core focus</span></h3><p>Leads, opportunities and relationships, with agents supporting every stage of the pipeline.</p></div>
+            <div><span class="layer__tag">Serve</span><h3>Service Cloud <span class="prominent">Core focus</span></h3><p>Cases resolved across channels, with agents handling routine requests and people owning complex ones.</p></div>
+          </div>
+          <div class="layer layer--data" style="--i:2">
+            <span class="layer__tag">Understand</span>
+            <h3>Data 360 <span class="prominent">Core focus</span></h3>
+            <p>Unifies customer data from Salesforce and your other systems into a trusted, real-time foundation that grounds every agent response.</p>
+          </div>
+          <div class="layer layer--ext" style="--i:3">
+            <div><strong>Slack</strong><span>Brings agents, approvals and insights into the flow of work.</span></div>
+            <div><strong>Experience Cloud</strong><span>Self-service portals for customers, partners and members.</span></div>
+            <div><strong>Marketing Cloud</strong><span>Personalised journeys informed by unified customer data.</span></div>
+            <div><strong>Health Cloud</strong><span>Patient and member experiences with the safeguards regulated care requires.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta ground-night" aria-labelledby="cta-title">
+      <div class="wrap">
+        <p class="eyebrow">Start a conversation</p>
+        <h2 class="cta__title" id="cta-title"><span class="w" style="--i:0">Let's</span> <span class="w" style="--i:1">Talk</span></h2>
+        <div class="cta__band" aria-hidden="true"></div>
+        <div class="cta__row">
+          <p class="lead">Not sure which service fits? Tell us what you are trying to achieve and we will suggest the most useful place to start.</p>
+          <a class="btn" href="contact.html"><span class="btn__dot" aria-hidden="true"></span>Let's Talk <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
   </main>
-
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand brand-footer">
-            <img src="assets/img/logo.png" alt="Tazkia Intelligence" class="brand-logo brand-logo-footer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid';this.nextElementSibling.nextElementSibling.style.display='inline-flex';" />
-            <span class="brand-mark" aria-hidden="true" style="display:none;">T</span>
-            <span class="brand-name" style="display:none;">Tazkia<span>Intelligence</span></span>
-          </a>
-          <p style="margin-top:14px;">An AI-native partner helping Gulf enterprises define their AI vision, establish governance, and deploy trusted Agentforce solutions.</p>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <picture><source srcset="assets/img/brand/logo-stacked.webp" type="image/webp" /><img src="assets/img/brand/logo-stacked.png" alt="Tazkia Intelligence" width="220" height="116" loading="lazy" /></picture>
+          <p>A Salesforce and AI consultancy helping organisations across the Gulf become agentic AI enterprises.</p>
         </div>
         <div>
-          <h5>Company</h5>
+          <h2>Explore</h2>
           <ul>
-            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
+            <li><a href="experience.html">Experience</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h5>Capabilities</h5>
+          <h2>Capabilities</h2>
           <ul>
-            <li><a href="services.html">Agentforce for Service</a></li>
-            <li><a href="services.html">Agentforce for Sales</a></li>
-            <li><a href="services.html">AI Strategy &amp; Readiness</a></li>
-            <li><a href="services.html">Slack &amp; Workflow Integration</a></li>
-            <li><a href="services.html">Reporting &amp; Monitoring</a></li>
+            <li><a href="services.html#strategy">AI Strategy, Adoption and Cross-Cloud Expertise</a></li>
+            <li><a href="services.html#service">Agentforce for Service</a></li>
+            <li><a href="services.html#sales">Agentforce for Sales</a></li>
+            <li><a href="services.html#automation">Salesforce AI and Intelligent Automation</a></li>
+            <li><a href="services.html#slack">Slack and Workflow Intelligence</a></li>
+            <li><a href="services.html#monitoring">Post Go-Live Monitoring</a></li>
+            <li><a href="services.html#managed">Managed Services</a></li>
           </ul>
         </div>
         <div>
-          <h5>Contact</h5>
+          <h2>Contact</h2>
           <ul>
             <li><a href="mailto:info@tazkiaintelligence.com">info@tazkiaintelligence.com</a></li>
-            <li><span class="muted">UAE &middot; Saudi Arabia &middot; GCC</span></li>
+            <li><a href="contact.html">Let's Talk</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> Tazkia Intelligence. All rights reserved.</span>
+      <p class="footer__word" aria-hidden="true">Tazkia <span>Intelligence</span></p>
+      <div class="footer__legal">
+        <p>&copy; <span id="year">2026</span> Tazkia Intelligence. All rights reserved.</p>
+        <p>Salesforce, Agentforce, Slack and related marks are trademarks of Salesforce, Inc.</p>
       </div>
     </div>
   </footer>

@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!--
+  Tazkia Intelligence: bespoke service visuals.
+  Each symbol is drawn on a 480 x 320 grid and coloured through CSS custom
+  properties set on the host element (.viz in styles.css): v-line hairlines,
+  v-soft quiet fills, v-text labels, v-ink strong strokes, v-blue electric
+  accent, v-gold emphasis. No third-party logos or photography.
+-->
+
+<!-- 01 · AI strategy: value / feasibility matrix feeding a phased roadmap -->
+<symbol id="v-strategy" viewBox="0 0 480 320">
+  <g fill="none" stroke-linecap="round" style="color:var(--v-line)">
+    <path d="M48 252V60M48 252h192" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M144 70v176M54 156h180" stroke="currentColor" stroke-dasharray="2 6"/>
+  </g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="10" letter-spacing="1.4">
+    <text x="48" y="276">FEASIBILITY</text>
+    <text x="22" y="252" transform="rotate(-90 22 252)">BUSINESS VALUE</text>
+  </g>
+  <g style="color:var(--v-line)" fill="currentColor">
+    <circle cx="84" cy="214" r="5"/><circle cx="110" cy="190" r="4"/><circle cx="96" cy="120" r="5"/>
+    <circle cx="176" cy="210" r="4"/><circle cx="204" cy="186" r="5"/><circle cx="122" cy="96" r="4"/>
+  </g>
+  <g style="color:var(--v-blue)" fill="currentColor"><circle cx="172" cy="118" r="5"/><circle cx="198" cy="140" r="4"/></g>
+  <g style="color:var(--v-gold)">
+    <circle cx="210" cy="92" r="6" fill="currentColor"/>
+    <circle cx="210" cy="92" r="14" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M224 92h40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 4"/>
+  </g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="10" letter-spacing="1.4">
+    <text x="276" y="66">ROADMAP</text>
+  </g>
+  <g style="color:var(--v-line)" fill="none" stroke="currentColor"><path d="M276 82h176M276 252h176"/></g>
+  <g style="color:var(--v-soft)" fill="currentColor">
+    <rect x="276" y="96" width="176" height="44" rx="8"/><rect x="276" y="150" width="176" height="44" rx="8"/><rect x="276" y="204" width="176" height="40" rx="8"/>
+  </g>
+  <rect x="286" y="108" width="74" height="20" rx="10" style="fill:var(--v-gold)"/>
+  <rect x="322" y="162" width="96" height="20" rx="10" style="fill:var(--v-blue)"/>
+  <rect x="368" y="214" width="74" height="20" rx="10" fill="none" style="stroke:var(--v-ink)" stroke-width="1.25"/>
+  <g font-size="9" letter-spacing="1.2" style="color:var(--v-text)" fill="currentColor">
+    <text x="420" y="122" text-anchor="end">NOW</text><text x="300" y="176">NEXT</text><text x="300" y="228">LATER</text>
+  </g>
+</symbol>
+
+<!-- 02 · Data foundations: many sources resolving into one unified profile -->
+<symbol id="v-data" viewBox="0 0 480 320">
+  <g style="color:var(--v-soft)" fill="currentColor">
+    <rect x="28" y="52" width="120" height="34" rx="8"/><rect x="28" y="102" width="120" height="34" rx="8"/>
+    <rect x="28" y="152" width="120" height="34" rx="8"/><rect x="28" y="202" width="120" height="34" rx="8"/>
+    <rect x="28" y="252" width="120" height="34" rx="8"/>
+  </g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="10" letter-spacing="1.2">
+    <text x="42" y="73">CRM</text><text x="42" y="123">SERVICE CASES</text><text x="42" y="173">WEB &amp; APP</text>
+    <text x="42" y="223">ERP</text><text x="42" y="273">KNOWLEDGE</text>
+  </g>
+  <g fill="none" stroke-width="1.25" style="color:var(--v-line)" stroke="currentColor">
+    <path d="M148 69C210 69 214 160 268 160M148 119C206 119 214 160 268 160M148 169C200 169 220 160 268 160M148 219C206 219 214 160 268 160M148 269C210 269 214 160 268 160"/>
+  </g>
+  <path d="M148 119C206 119 214 160 268 160" fill="none" style="stroke:var(--v-blue)" stroke-width="1.5"/>
+  <path d="M148 269C210 269 214 160 268 160" fill="none" style="stroke:var(--v-gold)" stroke-width="1.5"/>
+  <rect x="268" y="74" width="184" height="172" rx="14" fill="none" style="stroke:var(--v-ink)" stroke-width="1.25"/>
+  <circle cx="306" cy="114" r="18" style="fill:var(--v-soft)"/>
+  <circle cx="306" cy="108" r="6" style="fill:var(--v-text)"/><path d="M294 124c3-8 21-8 24 0" fill="none" style="stroke:var(--v-text)" stroke-width="1.5"/>
+  <g style="color:var(--v-line)" fill="currentColor">
+    <rect x="334" y="102" width="92" height="8" rx="4"/><rect x="334" y="118" width="60" height="6" rx="3"/>
+    <rect x="284" y="152" width="152" height="6" rx="3"/><rect x="284" y="168" width="118" height="6" rx="3"/>
+    <rect x="284" y="184" width="136" height="6" rx="3"/>
+  </g>
+  <rect x="284" y="210" width="72" height="20" rx="10" style="fill:var(--v-blue)"/>
+  <rect x="364" y="210" width="72" height="20" rx="10" fill="none" style="stroke:var(--v-gold)" stroke-width="1.25"/>
+  <g font-size="9" letter-spacing="1.2" fill="currentColor" style="color:var(--v-text)"><text x="284" y="268">UNIFIED PROFILE</text></g>
+</symbol>
+
+<!-- 03 · Governance: every request passes trust checks before it reaches the agent -->
+<symbol id="v-governance" viewBox="0 0 480 320">
+  <path d="M30 160h420" fill="none" style="stroke:var(--v-line)" stroke-width="1.25"/>
+  <path d="M30 160h420" fill="none" style="stroke:var(--v-blue)" stroke-width="1.5" stroke-dasharray="1 22" stroke-linecap="round"/>
+  <g style="color:var(--v-soft)" fill="currentColor">
+    <rect x="22" y="132" width="64" height="56" rx="10"/><rect x="394" y="132" width="64" height="56" rx="10"/>
+  </g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2" text-anchor="middle">
+    <text x="54" y="164">REQUEST</text><text x="426" y="164">RESPONSE</text>
+  </g>
+  <g fill="none" stroke-width="1.25">
+    <rect x="114" y="96" width="56" height="128" rx="28" style="stroke:var(--v-ink)"/>
+    <rect x="184" y="96" width="56" height="128" rx="28" style="stroke:var(--v-ink)"/>
+    <rect x="254" y="96" width="56" height="128" rx="28" style="stroke:var(--v-ink)"/>
+    <rect x="324" y="96" width="56" height="128" rx="28" style="stroke:var(--v-gold)"/>
+  </g>
+  <g style="color:var(--v-blue)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M134 160l6 6 11-13M204 160l6 6 11-13M274 160l6 6 11-13"/>
+  </g>
+  <path d="M344 160l6 6 11-13" fill="none" style="stroke:var(--v-gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.1" text-anchor="middle">
+    <text x="142" y="250">MASKING</text><text x="212" y="250">GROUNDING</text><text x="282" y="250">GUARDRAILS</text><text x="352" y="250">AUDIT</text>
+  </g>
+  <g style="color:var(--v-line)" fill="none" stroke="currentColor"><path d="M114 72h266"/></g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="10" letter-spacing="1.4"><text x="114" y="60">TRUST CHECKS</text></g>
+</symbol>
+
+<!-- 04 · Agentforce for Service: conversation, knowledge, routing and human hand-off -->
+<symbol id="v-service" viewBox="0 0 480 320">
+  <rect x="24" y="36" width="232" height="248" rx="14" fill="none" style="stroke:var(--v-line)" stroke-width="1.25"/>
+  <rect x="40" y="58" width="150" height="38" rx="12" style="fill:var(--v-soft)"/>
+  <g style="color:var(--v-line)" fill="currentColor"><rect x="54" y="70" width="104" height="6" rx="3"/><rect x="54" y="82" width="70" height="6" rx="3"/></g>
+  <rect x="86" y="110" width="154" height="54" rx="12" fill="none" style="stroke:var(--v-blue)" stroke-width="1.25"/>
+  <g style="color:var(--v-text)" fill="currentColor"><rect x="100" y="124" width="118" height="6" rx="3"/><rect x="100" y="136" width="96" height="6" rx="3"/><rect x="100" y="148" width="64" height="6" rx="3"/></g>
+  <g font-size="9" letter-spacing="1.1" fill="currentColor" style="color:var(--v-text)">
+    <text x="40" y="196">KNOWLEDGE ARTICLE</text><text x="40" y="222">ACCOUNT VERIFIED</text><text x="40" y="248">CASE CREATED</text>
+  </g>
+  <g fill="none" style="stroke:var(--v-blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M222 190l4 4 8-9M222 216l4 4 8-9"/>
+  </g>
+  <path d="M222 242l4 4 8-9" fill="none" style="stroke:var(--v-gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke-width="1.25" style="color:var(--v-line)" stroke="currentColor">
+    <path d="M256 242C320 242 312 92 376 92M256 242C320 242 316 160 376 160"/>
+  </g>
+  <path d="M256 242C318 242 330 228 376 228" fill="none" style="stroke:var(--v-gold)" stroke-width="1.5"/>
+  <g style="color:var(--v-soft)" fill="currentColor"><rect x="376" y="74" width="84" height="36" rx="10"/><rect x="376" y="142" width="84" height="36" rx="10"/></g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.1">
+    <text x="390" y="96">BILLING</text><text x="390" y="164">TECHNICAL</text>
+  </g>
+  <rect x="376" y="206" width="84" height="44" rx="10" fill="none" style="stroke:var(--v-gold)" stroke-width="1.25"/>
+  <circle cx="396" cy="223" r="6" style="fill:var(--v-gold)"/><path d="M386 241c2-7 18-7 20 0" fill="none" style="stroke:var(--v-gold)" stroke-width="1.5"/>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.1"><text x="412" y="232">EXPERT</text></g>
+</symbol>
+
+<!-- 05 · Agentforce for Sales: qualified pipeline with a suggested next step -->
+<symbol id="v-sales" viewBox="0 0 480 320">
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2">
+    <text x="28" y="52">QUALIFY</text><text x="140" y="52">DEVELOP</text><text x="252" y="52">PROPOSE</text><text x="364" y="52">CLOSE</text>
+  </g>
+  <g fill="none" style="stroke:var(--v-line)"><path d="M28 64h424"/><path d="M128 72v220M240 72v220M352 72v220" stroke-dasharray="2 6"/></g>
+  <g style="color:var(--v-soft)" fill="currentColor">
+    <rect x="28" y="82" width="92" height="44" rx="9"/><rect x="28" y="134" width="92" height="44" rx="9"/><rect x="28" y="186" width="92" height="44" rx="9"/><rect x="28" y="238" width="92" height="44" rx="9"/>
+    <rect x="140" y="82" width="92" height="44" rx="9"/><rect x="140" y="186" width="92" height="44" rx="9"/>
+    <rect x="252" y="82" width="92" height="44" rx="9"/><rect x="364" y="82" width="88" height="44" rx="9"/>
+  </g>
+  <rect x="140" y="134" width="92" height="44" rx="9" fill="none" style="stroke:var(--v-blue)" stroke-width="1.25"/>
+  <rect x="252" y="134" width="92" height="44" rx="9" fill="none" style="stroke:var(--v-gold)" stroke-width="1.5"/>
+  <g style="color:var(--v-line)" fill="currentColor">
+    <rect x="40" y="96" width="56" height="6" rx="3"/><rect x="40" y="148" width="44" height="6" rx="3"/><rect x="40" y="200" width="62" height="6" rx="3"/><rect x="40" y="252" width="50" height="6" rx="3"/>
+    <rect x="152" y="96" width="60" height="6" rx="3"/><rect x="152" y="200" width="48" height="6" rx="3"/><rect x="264" y="96" width="52" height="6" rx="3"/><rect x="376" y="96" width="56" height="6" rx="3"/>
+  </g>
+  <rect x="152" y="148" width="58" height="6" rx="3" style="fill:var(--v-blue)"/>
+  <rect x="264" y="148" width="64" height="6" rx="3" style="fill:var(--v-gold)"/>
+  <path d="M232 156h20" fill="none" style="stroke:var(--v-gold)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="252" y="196" width="200" height="72" rx="12" fill="none" style="stroke:var(--v-ink)" stroke-width="1.25"/>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2"><text x="266" y="216">SUGGESTED NEXT STEP</text></g>
+  <g style="color:var(--v-line)" fill="currentColor"><rect x="266" y="228" width="150" height="6" rx="3"/><rect x="266" y="242" width="110" height="6" rx="3"/></g>
+  <circle cx="434" cy="216" r="5" style="fill:var(--v-gold)"/>
+</symbol>
+
+<!-- 06 · Intelligent automation: trigger, decision and parallel actions -->
+<symbol id="v-automation" viewBox="0 0 480 320">
+  <rect x="24" y="136" width="96" height="48" rx="24" fill="none" style="stroke:var(--v-blue)" stroke-width="1.25"/>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2" text-anchor="middle"><text x="72" y="164">TRIGGER</text></g>
+  <path d="M120 160h48" fill="none" style="stroke:var(--v-line)" stroke-width="1.25"/>
+  <path d="M200 124l36 36-36 36-36-36z" fill="none" style="stroke:var(--v-gold)" stroke-width="1.25"/>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1" text-anchor="middle"><text x="200" y="164">AI</text></g>
+  <g fill="none" style="stroke:var(--v-line)" stroke-width="1.25">
+    <path d="M236 160c30 0 30-84 64-84M236 160h64M236 160c30 0 30 84 64 84"/>
+    <path d="M396 76c30 0 30 84 56 84M396 160h56M396 244c30 0 30-84 56-84"/>
+  </g>
+  <g style="color:var(--v-soft)" fill="currentColor">
+    <rect x="300" y="56" width="96" height="40" rx="10"/><rect x="300" y="140" width="96" height="40" rx="10"/><rect x="300" y="224" width="96" height="40" rx="10"/>
+  </g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.1">
+    <text x="314" y="80">UPDATE RECORD</text><text x="314" y="164">NOTIFY TEAM</text><text x="314" y="248">CALL SYSTEM</text>
+  </g>
+  <circle cx="452" cy="160" r="6" style="fill:var(--v-gold)"/>
+  <g style="color:var(--v-line)" fill="none" stroke="currentColor"><path d="M24 284h428" stroke-dasharray="2 6"/></g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2"><text x="24" y="300">ACROSS SALES · SERVICE · DATA 360</text></g>
+</symbol>
+
+<!-- 07 · Slack and workflow intelligence: an approval surfaced in the flow of work -->
+<symbol id="v-collaboration" viewBox="0 0 480 320">
+  <rect x="24" y="32" width="432" height="256" rx="14" fill="none" style="stroke:var(--v-line)" stroke-width="1.25"/>
+  <path d="M132 32v256" fill="none" style="stroke:var(--v-line)"/>
+  <g style="color:var(--v-line)" fill="currentColor">
+    <rect x="42" y="56" width="70" height="6" rx="3"/><rect x="42" y="78" width="58" height="6" rx="3"/><rect x="42" y="122" width="64" height="6" rx="3"/><rect x="42" y="144" width="52" height="6" rx="3"/>
+  </g>
+  <rect x="38" y="94" width="80" height="18" rx="5" style="fill:var(--v-soft)"/><rect x="42" y="100" width="54" height="6" rx="3" style="fill:var(--v-blue)"/>
+  <g style="color:var(--v-soft)" fill="currentColor"><circle cx="164" cy="66" r="12"/><circle cx="164" cy="118" r="12"/></g>
+  <g style="color:var(--v-line)" fill="currentColor">
+    <rect x="186" y="58" width="96" height="6" rx="3"/><rect x="186" y="70" width="190" height="6" rx="3"/>
+    <rect x="186" y="110" width="80" height="6" rx="3"/><rect x="186" y="122" width="150" height="6" rx="3"/>
+  </g>
+  <circle cx="164" cy="174" r="12" fill="none" style="stroke:var(--v-gold)" stroke-width="1.25"/>
+  <path d="M159 174l4 4 7-8" fill="none" style="stroke:var(--v-gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="186" y="160" width="250" height="104" rx="12" fill="none" style="stroke:var(--v-ink)" stroke-width="1.25"/>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2"><text x="202" y="182">DISCOUNT APPROVAL · OPPORTUNITY</text></g>
+  <g style="color:var(--v-line)" fill="currentColor"><rect x="202" y="194" width="200" height="6" rx="3"/><rect x="202" y="208" width="150" height="6" rx="3"/></g>
+  <rect x="202" y="228" width="80" height="22" rx="11" style="fill:var(--v-blue)"/>
+  <rect x="292" y="228" width="80" height="22" rx="11" fill="none" style="stroke:var(--v-ink)" stroke-width="1.25"/>
+</symbol>
+
+<!-- 08 · Post go-live monitoring: agent performance over time with an improvement point -->
+<symbol id="v-monitoring" viewBox="0 0 480 320">
+  <g fill="none" style="stroke:var(--v-line)"><path d="M40 196h400M40 146h400M40 96h400" stroke-dasharray="2 6"/><path d="M40 46v168h400"/></g>
+  <path d="M40 184C88 180 104 170 140 172S196 150 232 150 280 140 300 126 360 96 400 90 430 82 440 80V214H40z" style="fill:var(--v-soft)"/>
+  <path d="M40 184C88 180 104 170 140 172S196 150 232 150 280 140 300 126 360 96 400 90 430 82 440 80" fill="none" style="stroke:var(--v-blue)" stroke-width="1.75"/>
+  <path d="M300 46v168" fill="none" style="stroke:var(--v-gold)" stroke-width="1.25" stroke-dasharray="3 4"/>
+  <circle cx="300" cy="126" r="6" style="fill:var(--v-gold)"/>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2">
+    <text x="308" y="58">TOPIC REFINED</text><text x="40" y="34">RESOLUTION WITHOUT HAND-OFF</text>
+  </g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2"><text x="40" y="244">SESSION TRACE</text></g>
+  <g style="color:var(--v-soft)" fill="currentColor"><rect x="40" y="256" width="400" height="12" rx="6"/><rect x="40" y="276" width="400" height="12" rx="6"/></g>
+  <rect x="40" y="256" width="84" height="12" rx="6" style="fill:var(--v-text)"/><rect x="128" y="256" width="120" height="12" rx="6" style="fill:var(--v-blue)"/><rect x="252" y="256" width="60" height="12" rx="6" style="fill:var(--v-text)"/>
+  <rect x="40" y="276" width="70" height="12" rx="6" style="fill:var(--v-text)"/><rect x="114" y="276" width="150" height="12" rx="6" style="fill:var(--v-blue)"/><rect x="268" y="276" width="40" height="12" rx="6" style="fill:var(--v-gold)"/>
+</symbol>
+
+<!-- 09 · Managed services: a steady release rhythm with changes moving through review -->
+<symbol id="v-managed" viewBox="0 0 480 320">
+  <g fill="none" style="stroke:var(--v-line)"><path d="M28 64h424"/></g>
+  <g style="color:var(--v-ink)" fill="none" stroke="currentColor" stroke-width="1.25">
+    <circle cx="76" cy="64" r="7"/><circle cx="188" cy="64" r="7"/><circle cx="300" cy="64" r="7"/>
+  </g>
+  <circle cx="412" cy="64" r="7" style="fill:var(--v-gold)"/>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2" text-anchor="middle">
+    <text x="76" y="40">RELEASE</text><text x="188" y="40">RELEASE</text><text x="300" y="40">RELEASE</text><text x="412" y="40">NEXT</text>
+  </g>
+  <g style="color:var(--v-text)" fill="currentColor" font-size="9" letter-spacing="1.2">
+    <text x="28" y="108">REQUESTED</text><text x="176" y="108">IN REVIEW</text><text x="324" y="108">LIVE</text>
+  </g>
+  <g fill="none" style="stroke:var(--v-line)" stroke-dasharray="2 6"><path d="M160 96v196M308 96v196"/></g>
+  <g style="color:var(--v-soft)" fill="currentColor">
+    <rect x="28" y="122" width="116" height="40" rx="9"/><rect x="28" y="170" width="116" height="40" rx="9"/><rect x="28" y="218" width="116" height="40" rx="9"/>
+    <rect x="324" y="122" width="128" height="40" rx="9"/><rect x="324" y="170" width="128" height="40" rx="9"/><rect x="324" y="218" width="128" height="40" rx="9"/>
+  </g>
+  <rect x="176" y="146" width="116" height="40" rx="9" fill="none" style="stroke:var(--v-blue)" stroke-width="1.25"/>
+  <rect x="176" y="194" width="116" height="40" rx="9" fill="none" style="stroke:var(--v-ink)" stroke-width="1.25"/>
+  <g style="color:var(--v-line)" fill="currentColor">
+    <rect x="40" y="139" width="70" height="6" rx="3"/><rect x="40" y="187" width="84" height="6" rx="3"/><rect x="40" y="235" width="60" height="6" rx="3"/>
+    <rect x="188" y="211" width="80" height="6" rx="3"/>
+    <rect x="336" y="139" width="80" height="6" rx="3"/><rect x="336" y="187" width="64" height="6" rx="3"/><rect x="336" y="235" width="90" height="6" rx="3"/>
+  </g>
+  <rect x="188" y="163" width="74" height="6" rx="3" style="fill:var(--v-blue)"/>
+  <g fill="none" style="stroke:var(--v-gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M432 138l4 4 8-9M432 186l4 4 8-9M432 234l4 4 8-9"/>
+  </g>
+</symbol>
+</svg>
