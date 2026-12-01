@@ -57,13 +57,14 @@
   /* ---------- Hero: a field of lines that converges on the visitor's cursor ----------
      Origins sit along the left edge; every line aims at one focal point. The point eases
      toward the pointer (or drifts slowly when idle), lines near the pointer brighten, data
-     runners travel along them, and scrolling refines the fan into ordered parallel lines. */
+     runners travel along them. The pointer is kept in viewport coordinates and mapped onto
+     the canvas every frame, so the lines stay on the cursor while the page scrolls. */
   var hero = document.querySelector('.hero');
   var canvas = hero && hero.querySelector('.hero__canvas');
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
     var W = 0, H = 0, dpr = 1, N = 24, origins = [], runners = [];
-    var focal = { x: 0, y: 0 }, target = { x: 0, y: 0 }, pointer = { x: -9999, y: -9999, at: 0 };
+    var focal = { x: 0, y: 0 }, target = { x: 0, y: 0 }, pointer = { x: -9999, y: -9999, cx: 0, cy: 0, at: 0, mouse: false };
     var running = false, visible = true, start = performance.now(), lastT = start;
     var COLORS = ['46,161,255', '46,161,255', '24,224,200'];
     var home = function () { return W < 860 ? { x: W * 0.82, y: Math.min(H * 0.17, 190) } : { x: W * 0.8, y: H * 0.45 }; };
@@ -92,16 +93,14 @@
       return Math.sqrt(cx * cx + cy * cy);
     };
     var draw = function (now, dt) {
-      var rect = hero.getBoundingClientRect();
-      var refine = motionOK ? Math.max(0, Math.min(1, -rect.top / (H * 0.85))) : 0;
       ctx.clearRect(0, 0, W, H);
-      var active = now - pointer.at < 2600;
+      var active = isActive(now);
       for (var i = 0; i < N; i++) {
         var o = origins[i];
-        var ex = focal.x + (W * 1.04 - focal.x) * refine, ey = focal.y + (o.y - focal.y) * refine;
+        var ex = focal.x, ey = focal.y;
         var near = active ? Math.max(0, 1 - segDist(pointer.x, pointer.y, o.x, o.y, ex, ey) / 90) : 0;
         var col = near > 0.25 ? '230,200,122' : COLORS[i % 3];
-        var a = (0.34 + 0.5 * near) * (1 - 0.55 * refine);
+        var a = 0.34 + 0.5 * near;
         var g = ctx.createLinearGradient(o.x, o.y, ex, ey);
         g.addColorStop(0, 'rgba(' + col + ',0)');
         g.addColorStop(0.55, 'rgba(' + col + ',' + (a * 0.55).toFixed(3) + ')');
@@ -118,33 +117,36 @@
           var o = origins[r.line], t1 = r.t, t0 = Math.max(0, r.t - 0.06);
           var x0 = o.x + (o.ex - o.x) * t0, y0 = o.y + (o.ey - o.y) * t0, x1 = o.x + (o.ex - o.x) * t1, y1 = o.y + (o.ey - o.y) * t1;
           var rg = ctx.createLinearGradient(x0, y0, x1, y1), c = r.gold ? '230,200,122' : '46,161,255';
-          rg.addColorStop(0, 'rgba(' + c + ',0)'); rg.addColorStop(1, 'rgba(' + c + ',' + (0.95 * (1 - refine)).toFixed(3) + ')');
+          rg.addColorStop(0, 'rgba(' + c + ',0)'); rg.addColorStop(1, 'rgba(' + c + ',0.95)');
           ctx.strokeStyle = rg; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
           ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         });
       }
-      var na = 1 - refine;
-      if (na > 0.02) {
-        var phase = motionOK ? ((now - start) % 2600) / 2600 : 0;
-        if (motionOK) {
-          ctx.strokeStyle = 'rgba(230,200,122,' + ((1 - phase) * 0.45 * na).toFixed(3) + ')'; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.arc(focal.x, focal.y, 8 + phase * 26, 0, Math.PI * 2); ctx.stroke();
-        }
-        ctx.strokeStyle = 'rgba(230,200,122,' + na.toFixed(3) + ')'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(focal.x, focal.y, 7, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = 'rgba(230,200,122,' + na.toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(focal.x, focal.y, 3.2, 0, Math.PI * 2); ctx.fill();
+      var phase = motionOK ? ((now - start) % 2600) / 2600 : 0;
+      if (motionOK) {
+        ctx.strokeStyle = 'rgba(230,200,122,' + ((1 - phase) * 0.45).toFixed(3) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(focal.x, focal.y, 8 + phase * 26, 0, Math.PI * 2); ctx.stroke();
       }
+      ctx.strokeStyle = 'rgb(230,200,122)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(focal.x, focal.y, 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgb(230,200,122)';
+      ctx.beginPath(); ctx.arc(focal.x, focal.y, 3.2, 0, Math.PI * 2); ctx.fill();
+    };
+    /* A mouse stays live for as long as it is over the hero (checked against the current
+       canvas position, so scrolling keeps it accurate); a touch stays live briefly after a tap. */
+    var isActive = function (now) {
+      if (!pointer.at) return false;
+      var inside = pointer.x >= 0 && pointer.x <= W && pointer.y >= 0 && pointer.y <= H;
+      return inside && (pointer.mouse || now - pointer.at < 2600);
     };
     var frame = function (now) {
       var dt = Math.min(64, now - lastT); lastT = now;
-      if (now - pointer.at < 2600) { target.x = pointer.x; target.y = pointer.y; }
+      var cr = canvas.getBoundingClientRect();
+      pointer.x = pointer.cx - cr.left; pointer.y = pointer.cy - cr.top;
+      if (isActive(now)) { focal.x = target.x = pointer.x; focal.y = target.y = pointer.y; }
       else {
         var h = home(), s2 = (now - start) / 1000;
         target.x = h.x + Math.sin(s2 * 0.35) * W * 0.035; target.y = h.y + Math.cos(s2 * 0.27) * H * 0.06;
-      }
-      if (now - pointer.at < 2600) { focal.x = pointer.x; focal.y = pointer.y; }
-      else {
         var ease = 1 - Math.pow(0.02, dt / 1000);
         focal.x += (target.x - focal.x) * ease; focal.y += (target.y - focal.y) * ease;
       }
@@ -164,7 +166,8 @@
       var magnets = hero.querySelectorAll('[data-magnetic]');
       hero.addEventListener('pointermove', function (e) {
         var r = canvas.getBoundingClientRect();
-        pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.at = performance.now();
+        pointer.cx = e.clientX; pointer.cy = e.clientY; pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+        pointer.at = performance.now(); pointer.mouse = e.pointerType === 'mouse';
         if (!running) play();
         if (e.pointerType !== 'mouse') return;
         if (glyph) {
@@ -180,6 +183,9 @@
           m.style.setProperty('--my', (my * pull).toFixed(1) + 'px');
         });
       }, { passive: true });
+      // A touch that turns into a scroll is cancelled; let the point drift home rather than stick.
+      hero.addEventListener('pointercancel', function () { pointer.at = 0; });
+      document.documentElement.addEventListener('mouseleave', function () { pointer.at = 0; });
       hero.addEventListener('pointerleave', function () {
         pointer.at = 0;
         if (glyph) ['--glyph-r', '--glyph-x', '--glyph-y'].forEach(function (v) { glyph.style.removeProperty(v); });
