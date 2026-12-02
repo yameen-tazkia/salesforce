@@ -1,0 +1,22 @@
+# Tazkia Intelligence
+
+> Tazkia Intelligence is a Salesforce and AI transformation partner. It works alongside organisations in the United Arab Emirates, Saudi Arabia and the wider GCC to define their AI vision, shape their AI strategy, implement Salesforce and Agentforce solutions, and keep improving them after go-live.
+
+The team brings cross-cloud Salesforce delivery experience across Sales Cloud, Service Cloud, Commerce Cloud, Marketing Cloud, Experience Cloud, Health Cloud, Data 360, Slack and Agentforce. Responsible AI governance, with human oversight and the Einstein Trust Layer alongside each organisation's own policies, is designed in from the start. Contact: info@tazkiaintelligence.com.
+
+## Services
+
+- [AI Strategy, Adoption and Cross-Cloud Expertise](https://tazkiaintelligence.com/services.html#strategy): AI vision, readiness assessment, governance and a practical roadmap across the Salesforce ecosystem.
+- [Agentforce for Service](https://tazkiaintelligence.com/services.html#service): intelligent service agents that improve customer experiences and help service teams work more efficiently.
+- [Agentforce for Sales](https://tazkiaintelligence.com/services.html#sales): AI agents that help sales teams engage the right customers and spend more of their time selling.
+- [Salesforce AI and Intelligent Automation](https://tazkiaintelligence.com/services.html#automation): Salesforce capabilities connected with intelligent automation to streamline business processes.
+- [Slack and Workflow Intelligence](https://tazkiaintelligence.com/services.html#slack): connecting teams, information and workflows through Slack and Salesforce.
+- [Post Go-Live Monitoring](https://tazkiaintelligence.com/services.html#monitoring): monitoring and refining Agentforce agents after launch using Agent Analytics.
+- [Managed Services](https://tazkiaintelligence.com/services.html#managed): ongoing Salesforce platform administration, support, release management and technical advice.
+
+## Key pages
+
+- [Home](https://tazkiaintelligence.com/): overview, approach and why organisations choose Tazkia Intelligence.
+- [About](https://tazkiaintelligence.com/about.html): the meaning behind the name, team experience and credentials, principles, and the region and sectors served.
+- [FAQs](https://tazkiaintelligence.com/faq.html): direct answers about Agentforce, Data 360, responsible AI, data protection in the UAE and Saudi Arabia, and working with Tazkia Intelligence.
+- [Contact](https://tazkiaintelligence.com/contact.html): enquiries; replies within one business day.
