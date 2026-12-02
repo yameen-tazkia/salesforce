@@ -524,10 +524,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 48px 40px; }
 .footer__brand img { width: 220px; height: auto; margin-bottom: 24px; }
 .footer__brand p { color: var(--text-muted); max-width: 34ch; }
-.footer h2 { font-size: var(--t-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 16px; }
+.footer h2 { font-size: var(--t-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
 .footer ul { list-style: none; display: grid; gap: 2px; }
 .footer ul a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; color: var(--text-muted); transition: color .2s; }
 .footer ul a:hover { color: var(--text); }
+.footer__icon { width: 18px; height: 18px; flex: none; }
+.footer__mail { gap: 10px; }
+.footer__mail .footer__icon { color: var(--blue); }
+.footer__social {
+  margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 16px;
+  border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; font-size: var(--t-small); font-weight: 600;
+  color: var(--text); transition: border-color .2s, background-color .2s, color .2s;
+}
+.footer__social .footer__icon { color: var(--blue); transition: color .2s; }
+.footer__social:hover { border-color: var(--blue); background: rgba(46,161,255,.08); }
 .footer__brand img { width: 88px; height: auto; margin-bottom: 20px; }
 /* Original Tazkia Intelligence wordmark: Montserrat, wide tracking, cyan / gold A·I / blue */
 .wordmark { font-family: 'Montserrat', var(--font); font-weight: 500; text-transform: uppercase; line-height: 1; margin: 0; display: grid; grid-template-columns: max-content max-content; align-items: start; user-select: none; }

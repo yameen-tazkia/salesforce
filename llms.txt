@@ -2,7 +2,7 @@
 
 > Tazkia Intelligence is a Salesforce and AI transformation partner. It works alongside organisations in the United Arab Emirates, Saudi Arabia and the wider GCC to define their AI vision, shape their AI strategy, implement Salesforce and Agentforce solutions, and keep improving them after go-live.
 
-The team brings cross-cloud Salesforce delivery experience across Sales Cloud, Service Cloud, Commerce Cloud, Marketing Cloud, Experience Cloud, Health Cloud, Data 360, Slack and Agentforce. Responsible AI governance, with human oversight and the Einstein Trust Layer alongside each organisation's own policies, is designed in from the start. Contact: info@tazkiaintelligence.com.
+The team brings cross-cloud Salesforce delivery experience across Sales Cloud, Service Cloud, Commerce Cloud, Marketing Cloud, Experience Cloud, Health Cloud, Data 360, Slack and Agentforce. Responsible AI governance, with human oversight and the Einstein Trust Layer alongside each organisation's own policies, is designed in from the start. Contact: info@tazkiaintelligence.com. LinkedIn: https://www.linkedin.com/company/tazkia-intelligence
 
 ## Services
 

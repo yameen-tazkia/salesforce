@@ -67,7 +67,13 @@
     var focal = { x: 0, y: 0 }, target = { x: 0, y: 0 }, pointer = { x: -9999, y: -9999, cx: 0, cy: 0, at: 0, mouse: false };
     var running = false, visible = true, start = performance.now(), lastT = start;
     var COLORS = ['46,161,255', '46,161,255', '24,224,200'];
-    var home = function () { return W < 860 ? { x: W * 0.82, y: Math.min(H * 0.17, 190) } : { x: W * 0.8, y: H * 0.45 }; };
+    // The focal point is the Tazkia brain mark, taken from the hero headline's own image.
+    var heroMark = hero.querySelector('.hero__glyph'), brain = new Image();
+    brain.decoding = 'async';
+    brain.onload = function () { if (!motionOK) draw(0, 0); };
+    if (heroMark) brain.src = heroMark.currentSrc || heroMark.src;
+    // On small screens the mark rests in the clear band between the header and the eyebrow, away from the headline
+    var home = function () { return W < 860 ? { x: W * 0.86, y: Math.min(H * 0.12, 98) } : { x: W * 0.8, y: H * 0.45 }; };
     var resize = function () {
       var r = hero.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -123,14 +129,25 @@
         });
       }
       var phase = motionOK ? ((now - start) % 2600) / 2600 : 0;
+      var markReady = brain.complete && brain.naturalWidth > 0, markW = W < 860 ? 32 : 46, markH = markW * 445 / 500;
+      var r0 = markReady ? markW * 0.65 : 8, haloR = markW * 0.7;
       if (motionOK) {
         ctx.strokeStyle = 'rgba(230,200,122,' + ((1 - phase) * 0.45).toFixed(3) + ')'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(focal.x, focal.y, 8 + phase * 26, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(focal.x, focal.y, r0 + phase * 26, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.strokeStyle = 'rgb(230,200,122)'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(focal.x, focal.y, 7, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = 'rgb(230,200,122)';
-      ctx.beginPath(); ctx.arc(focal.x, focal.y, 3.2, 0, Math.PI * 2); ctx.fill();
+      if (markReady) {
+        // A soft midnight halo so the converging lines meet the mark cleanly instead of showing through it
+        var halo = ctx.createRadialGradient(focal.x, focal.y, 0, focal.x, focal.y, haloR);
+        halo.addColorStop(0, 'rgba(6,10,31,0.95)'); halo.addColorStop(0.7, 'rgba(6,10,31,0.85)'); halo.addColorStop(1, 'rgba(6,10,31,0)');
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(focal.x, focal.y, haloR, 0, Math.PI * 2); ctx.fill();
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(brain, focal.x - markW / 2, focal.y - markH / 2, markW, markH);
+      } else {
+        ctx.strokeStyle = 'rgb(230,200,122)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(focal.x, focal.y, 7, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgb(230,200,122)';
+        ctx.beginPath(); ctx.arc(focal.x, focal.y, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
     };
     /* A mouse stays live for as long as it is over the hero (checked against the current
        canvas position, so scrolling keeps it accurate); a touch stays live briefly after a tap. */
