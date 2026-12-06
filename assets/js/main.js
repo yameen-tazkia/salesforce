@@ -11,6 +11,31 @@
   var motionOK = root.classList.contains('js-motion');
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* ---------- Google Analytics 4 events (the gtag snippet in each page's head loads GA) ----------
+     Page views, scrolls and outbound clicks (such as LinkedIn) come from GA's enhanced measurement.
+     These add the actions that matter for enquiries. No names, emails or message text are sent. */
+  var track = function (name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  };
+  var where = function (el) {
+    if (el.closest('.footer')) return 'footer';
+    if (el.closest('.site-nav, .nav__overlay')) return 'header';
+    var sec = el.closest('section');
+    return (sec && (sec.getAttribute('aria-labelledby') || sec.getAttribute('aria-label') || sec.id)) || 'page';
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (/^mailto:/i.test(href)) track('contact_email_click', { link_location: where(a) });
+    else if (/^contact\.html/.test(href)) track('lets_talk_click', { link_location: where(a), link_text: a.textContent.trim().slice(0, 60) });
+  });
+  document.querySelectorAll('details.faq__item').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) track('faq_open', { question: d.querySelector('.faq__q').textContent.trim().slice(0, 100) });
+    });
+  });
+
   /* ---------- Navigation: solid after the hero, hides on scroll down ---------- */
   var nav = document.querySelector('.site-nav');
   var menuOpen = false;
@@ -466,11 +491,11 @@
     var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var rules = {
       name: function (v) { return v ? '' : 'Enter your name'; },
+      company: function (v) { return v ? '' : 'Enter your company name'; },
       email: function (v) {
         if (!v) return 'Enter your business email address';
         return EMAIL.test(v) ? '' : 'Enter an email address in the correct format, like name@company.com';
       },
-      company: function (v) { return v ? '' : 'Enter your company name'; },
       interest: function (v) { return v ? '' : 'Select an area of interest'; },
       message: function (v) { return v.length >= 10 ? '' : (v ? 'Add a little more detail so we can prepare (at least 10 characters)' : 'Tell us what you would like to discuss'); }
     };
@@ -559,6 +584,7 @@
         .then(function (r) {
           if (r.ok && r.body && r.body.success === true) {
             showStatus('success', '<strong>Thank you, ' + escapeHtml(payload.name) + '.</strong> Your enquiry has been sent and we will reply within one business day.');
+            track('generate_lead', { form_name: 'contact', interest: payload.interest || 'not set' });
             form.reset();
             Object.keys(rules).forEach(function (n) { form.elements[n].removeAttribute('aria-invalid'); touched[n] = false; });
             if (combo) combo.removeAttribute('aria-invalid');
