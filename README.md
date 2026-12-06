@@ -25,12 +25,20 @@ This repository also contains:
 ├── services.html         # Services
 ├── about.html            # About Us
 ├── contact.html          # Contact
+├── faq.html              # FAQs (linked from the footer and contact page)
+├── robots.txt            # Crawler rules (search engines and AI assistants welcome)
+├── sitemap.xml           # Page list for search engines
+├── llms.txt              # Plain-language site summary for AI assistants
 ├── assets/
 │   ├── css/styles.css    # Global styles + responsive layout
-│   ├── js/main.js        # Nav, reveal-on-scroll, contact form
-│   └── img/logo.png      # Brand logo (used in nav + footer)
+│   ├── js/main.js        # Nav, hero canvas, reveal-on-scroll, contact form
+│   └── img/              # Brand marks, favicons, og-image.png (link previews)
 └── README.md
 ```
+
+Each page carries a canonical URL, Open Graph/Twitter tags and schema.org
+JSON-LD (Organization, WebSite, WebPage; Service items on Services; FAQPage
+on FAQs). Update `sitemap.xml` dates when page content changes.
 
 All pages share the same navigation and footer markup and are fully responsive
 (desktop, tablet, mobile). Visuals use inline SVG and CSS so the site stays

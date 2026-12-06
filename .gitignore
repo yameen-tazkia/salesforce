@@ -1,2 +1,4 @@
 # Netlify local build output
 _site/
+__pycache__/
+*.pyc

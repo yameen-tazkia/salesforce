@@ -1,0 +1,22 @@
+# Tazkia Intelligence: every search engine and AI assistant is welcome to read
+# and cite this site. The named AI crawlers are listed explicitly so the intent is clear.
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.tazkiaintelligence.com/sitemap.xml
