@@ -1,6 +1,6 @@
 # Tazkia Intelligence - Website
 
-Marketing site for **Tazkia Intelligence**, an AI-native partner helping
+Marketing site for **Tazkia Intelligence**, a Salesforce and AI transformation partner helping
 Gulf enterprises define their AI vision, establish governance, and deploy
 trusted Agentforce solutions that deliver measurable business outcomes.
 Built with vanilla HTML, CSS, and JavaScript - no build step, no

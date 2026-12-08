@@ -9,3 +9,15 @@
 [build]
   command = "rm -rf _site && mkdir _site && cp index.html about.html services.html contact.html faq.html favicon.ico robots.txt sitemap.xml llms.txt _site/ && cp -r assets _site/"
   publish = "_site"
+
+# Pages from earlier versions of the site: send visitors and search engines to the
+# current home page (which carries the Selected experience section) with a permanent redirect.
+[[redirects]]
+  from = "/case-studies.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/experience.html"
+  to = "/"
+  status = 301
